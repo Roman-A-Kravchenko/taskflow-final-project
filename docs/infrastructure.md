@@ -25,8 +25,8 @@ terraform providers lock -net-mirror=https://terraform-mirror.yandexcloud.net/ -
 
 | Подсети | Зоны | CIDR | Маршрут через NAT |
 |---|---|---|---|
-| alb-a, alb-b | ru-central1-a, ru-central1-b | 10.10.1.0/24, 10.10.2.0/24 | Нет |
-| app-a, app-b | ru-central1-a, ru-central1-b | 10.10.11.0/24, 10.10.12.0/24 | Да |
+| alb-a, alb-b | ru-central1-a, ru-central1-d | 10.10.1.0/24, 10.10.2.0/24 | Нет |
+| app-a, app-b | ru-central1-a, ru-central1-d | 10.10.11.0/24, 10.10.12.0/24 | Да |
 | db-a | ru-central1-a | 10.10.21.0/24 | Нет |
 
 Путь запроса — HTTP 80 на ALB, TCP 8080 на Flask и TLS 6432 на PostgreSQL. Вход на TCP 30080 разрешён только источнику loadbalancer_healthchecks. Проверка /health идёт от ALB на тот же порт 8080, что и запросы. Для backend разрешены DNS к адресам .2 обеих подсетей приложения, HTTP только к metadata 169.254.169.254, HTTPS наружу и NTP по UDP 123. Правила 443 и 123 ограничивают порт, но разрешают любой IPv4-адрес. Образы и пакеты нужно загружать по HTTPS. SSH не открыт.
