@@ -1,9 +1,9 @@
 locals {
   subnets = {
     alb-a = { zone = "ru-central1-a", cidr = "10.10.1.0/24", nat = false }
-    alb-b = { zone = "ru-central1-b", cidr = "10.10.2.0/24", nat = false }
+    alb-b = { zone = "ru-central1-d", cidr = "10.10.2.0/24", nat = false }
     app-a = { zone = "ru-central1-a", cidr = "10.10.11.0/24", nat = true }
-    app-b = { zone = "ru-central1-b", cidr = "10.10.12.0/24", nat = true }
+    app-b = { zone = "ru-central1-d", cidr = "10.10.12.0/24", nat = true }
     db-a  = { zone = "ru-central1-a", cidr = "10.10.21.0/24", nat = false }
   }
   resolvers = [for s in local.subnets : "${cidrhost(s.cidr, 2)}/32" if s.nat]
