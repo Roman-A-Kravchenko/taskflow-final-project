@@ -34,6 +34,19 @@ terraform providers lock -net-mirror=https://terraform-mirror.yandexcloud.net/ -
 ВМ и хост PostgreSQL не получают публичных IP. Вернуть доступ к истории удалённой задачи можно через API по идентификатору, пока сохраняются индекс outbox и объекты.
 
 
+## Проверка квоты перед развёртыванием
+
+Для публичного ALB оставьте минимум один свободный статический IPv4. Проверьте обе [квоты VPC](https://yandex.cloud/ru/docs/vpc/concepts/limits) на уровне облака. Список адресов одного каталога не показывает расход в остальных каталогах.
+
+```bash
+for q in vpc.externalStaticAddresses.count vpc.externalAddresses.count; do
+  yc quota-manager quota-limit get --resource-type resource-manager.cloud \
+    --resource-id "${TF_VAR_cloud_id:?Укажите ID облака}" --quota-id "$q"
+done
+```
+
+Если `usage` достигло `limit`, запросите увеличение соответствующей квоты. Если развёртывание уже началось, проверьте `yc alb load-balancer list-operations taskflow-alb` (при другом префиксе измените имя). Даже при статусе `CREATING` операция может сообщать об исчерпанной квоте. Пока выполняется первый apply, повторно его не запускайте. После завершения с ошибкой проверьте состояние ALB и выполните `bash scripts/deploy.sh plan` из того же каталога проекта с исходным состоянием Terraform. Уже созданные ресурсы продолжают тарифицироваться.
+
 ## Подготовка каталога
 
 Используйте Bash, Python 3.12, Git, [YC CLI](https://yandex.cloud/ru/docs/cli/quickstart), Docker с Buildx и Terraform 1.11.4. Для Windows используйте WSL2. Запускайте команды в корне клона. Нужен изолированный каталог с биллингом. Создание ресурсов и хранение данных тарифицируются. Публичный HTTP-стенд без авторизации предназначен только для учебных данных.
