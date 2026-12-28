@@ -39,3 +39,7 @@ resource "yandex_lockbox_secret_iam_member" "read" {
   role      = "lockbox.payloadViewer"
   member    = "serviceAccount:${yandex_iam_service_account.this[each.value.account].id}"
 }
+
+resource "yandex_lockbox_secret_version" "database" {
+  secret_id = yandex_lockbox_secret.database.id
+}
