@@ -1,0 +1,198 @@
+2027-01-01T22:59:54+05:00
+31fcf69bd593f8c950ef98a92b19d47cebc85cdc
+COMPOSE_PROJECT_NAME=tfowners69018 TASKFLOW_PORT=18082
+Created local .env
+#1 [internal] load local bake definitions
+#1 reading from stdin 967B done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 540B done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.2s
+
+#4 [api internal] load .dockerignore
+#4 transferring context: 302B done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 transferring context: 1.02kB done
+#5 DONE 0.0s
+
+#6 [api  1/10] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#6 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#6 DONE 0.0s
+
+#7 [worker  9/10] COPY tests/ tests/
+#7 CACHED
+
+#8 [worker  5/10] COPY app/ app/
+#8 CACHED
+
+#9 [worker  3/10] COPY requirements.txt .
+#9 CACHED
+
+#10 [worker  8/10] COPY migrations/ migrations/
+#10 CACHED
+
+#11 [worker  7/10] COPY static/ static/
+#11 CACHED
+
+#12 [worker  2/10] WORKDIR /srv
+#12 CACHED
+
+#13 [worker  4/10] RUN pip install --timeout 90 --no-cache-dir pip==26.3.1 && pip install --timeout 90 --no-cache-dir -r requirements.txt && useradd --create-home taskflow
+#13 CACHED
+
+#14 [worker  6/10] COPY worker.py ./
+#14 CACHED
+
+#15 [worker 10/10] COPY alembic.ini wsgi.py ./
+#15 CACHED
+
+#16 [worker] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:1252445f5101e0aaaccbbe996b66ec5f4a6050a63213037d31ecb627a9be4e5d 0.0s done
+#16 exporting config sha256:5a855cd79dcfe4dfef56269fb740dba40198e1a4435e5fafcfa8701ff9a42f63 0.0s done
+#16 exporting attestation manifest sha256:3c6490ccef510dddd65cdb98f5eb7cf2f9d2f6084ed6c33c387834e0afcbd7fc
+#16 exporting attestation manifest sha256:3c6490ccef510dddd65cdb98f5eb7cf2f9d2f6084ed6c33c387834e0afcbd7fc 0.0s done
+#16 exporting manifest list sha256:ee1105cfe5bbae2d773032cb8d58c39e8f24580789abfd7aa632146a87242f0b 0.0s done
+#16 naming to docker.io/library/tfowners69018-worker:latest done
+#16 unpacking to docker.io/library/tfowners69018-worker:latest
+#16 unpacking to docker.io/library/tfowners69018-worker:latest 0.7s done
+#16 DONE 0.8s
+
+#17 [api] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:17f216efdfe50ded78424ac7ac327b4aefa362c4d67f2b6487e652088df007fa 0.0s done
+#17 exporting config sha256:1f3afd5f51cd9023eef20361a2418fd2adc6e780520d34d0bc5d94b43fe9a2bc 0.0s done
+#17 exporting attestation manifest sha256:701abd3b8cc8d78d345958b968648a1d56a96bf25b5f09487b10afac4c4149fa 0.0s done
+#17 exporting manifest list sha256:c80f76e0d11d0cb0a41204016cc92ee4702f32e521469b06ce21703f0524a8eb 0.0s done
+#17 naming to docker.io/library/tfowners69018-api:latest done
+#17 unpacking to docker.io/library/tfowners69018-api:latest 0.7s done
+#17 DONE 0.8s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [worker] resolving provenance for metadata file
+#19 DONE 0.0s
+ tfowners69018-api  Built
+ tfowners69018-worker  Built
+ Network tfowners69018_default  Creating
+ Network tfowners69018_default  Created
+ Volume tfowners69018_pgdata  Creating
+ Volume tfowners69018_pgdata  Created
+ Container tfowners69018-db-1  Creating
+ Container tfowners69018-db-1  Created
+ Container tfowners69018-api-1  Creating
+ Container tfowners69018-api-1  Created
+ Container tfowners69018-worker-1  Creating
+ Container tfowners69018-worker-1  Created
+ Container tfowners69018-db-1  Starting
+ Container tfowners69018-db-1  Started
+ Container tfowners69018-db-1  Waiting
+ Container tfowners69018-db-1  Healthy
+ Container tfowners69018-api-1  Starting
+ Container tfowners69018-api-1  Started
+ Container tfowners69018-api-1  Waiting
+ Container tfowners69018-api-1  Healthy
+ Container tfowners69018-worker-1  Starting
+ Container tfowners69018-worker-1  Started
+ Container tfowners69018-api-1  Waiting
+ Container tfowners69018-worker-1  Waiting
+ Container tfowners69018-db-1  Waiting
+ Container tfowners69018-api-1  Healthy
+ Container tfowners69018-db-1  Healthy
+ Container tfowners69018-worker-1  Healthy
+NAME                     IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+tfowners69018-api-1      tfowners69018-api      "sh -ec 'alembic upg…"   api       11 seconds ago   Up 7 seconds (healthy)    127.0.0.1:18082->8080/tcp
+tfowners69018-db-1       postgres:16-alpine     "docker-entrypoint.s…"   db        11 seconds ago   Up 10 seconds (healthy)   5432/tcp
+tfowners69018-worker-1   tfowners69018-worker   "python worker.py"       worker    11 seconds ago   Up 4 seconds (healthy)    8080/tcp
+python3 scripts/owners.py
+alice GET history 200
+bob GET history 200
+alice POST tasks 201
+bob POST tasks 201
+bob GET worker 403
+alice GET statistics 200
+alice GET tasks 200
+alice GET tasks?q=bob 200
+alice GET tasks/6c82fbf6-007b-4774-911a-28cc83591122 404
+alice PATCH tasks/6c82fbf6-007b-4774-911a-28cc83591122 404
+alice DELETE tasks/6c82fbf6-007b-4774-911a-28cc83591122 404
+bob GET tasks/6c82fbf6-007b-4774-911a-28cc83591122 200
+None GET history 401
+None GET tasks/6c82fbf6-007b-4774-911a-28cc83591122/history 401
+alice GET tasks/6c82fbf6-007b-4774-911a-28cc83591122/history 200
+bob GET statistics 200
+bob GET tasks 200
+bob GET tasks?q=alice 200
+bob GET tasks/b230c081-447f-456e-84fb-e150d036a232 404
+bob PATCH tasks/b230c081-447f-456e-84fb-e150d036a232 404
+bob DELETE tasks/b230c081-447f-456e-84fb-e150d036a232 404
+alice GET tasks/b230c081-447f-456e-84fb-e150d036a232 200
+None GET history 401
+None GET tasks/b230c081-447f-456e-84fb-e150d036a232/history 401
+bob GET tasks/b230c081-447f-456e-84fb-e150d036a232/history 200
+alice DELETE tasks/b230c081-447f-456e-84fb-e150d036a232 204
+bob DELETE tasks/6c82fbf6-007b-4774-911a-28cc83591122 204
+alice GET worker 200
+alice GET worker 200
+alice GET tasks/6c82fbf6-007b-4774-911a-28cc83591122/history 200
+alice GET history 200
+alice GET tasks/b230c081-447f-456e-84fb-e150d036a232/history 200
+bob GET tasks/b230c081-447f-456e-84fb-e150d036a232/history 200
+bob GET history 200
+bob GET tasks/6c82fbf6-007b-4774-911a-28cc83591122/history 200
+PASS two owners, zero foreign items, writes or events
+python3 scripts/audit_guard.py
+2027-01-01T18:00:09.008507+00:00 before python3 audit.py --files
+.env
+tracked 2 generated values 3 hits []
+  exit= 0
+2027-01-01T18:00:09.070104+00:00 removed python3 audit.py --files
+tracked 2 generated values 3 hits ['sample']
+ Traceback (most recent call last):
+  File "~/taskflow-final-project/scripts/audit.py", line 42, in <module>
+    scan()
+    ~~~~^^
+  File "~/taskflow-final-project/scripts/audit.py", line 24, in scan
+    assert not hits
+           ^^^^^^^^
+AssertionError
+ exit= 1
+2027-01-01T18:00:09.112517+00:00 restored python3 audit.py --files
+.env
+tracked 2 generated values 3 hits []
+  exit= 0
+PASS -> FAIL -> PASS
+2027-01-01T18:00:09.115792+00:00 before git add --all git diff --cached --exit-code --name-only -- .env stdout= '' exit= 0
+2027-01-01T18:00:09.117350+00:00 removed git add --all git diff --cached --exit-code --name-only -- .env stdout= '.env\n' exit= 1
+2027-01-01T18:00:09.118753+00:00 restored git add --all git diff --cached --exit-code --name-only -- .env stdout= '' exit= 0
+gitignore PASS -> FAIL -> PASS
+2027-01-01T23:00:09+05:00
+ Container tfowners69018-worker-1  Stopping
+ Container tfowners69018-worker-1  Stopped
+ Container tfowners69018-worker-1  Removing
+ Container tfowners69018-worker-1  Removed
+ Container tfowners69018-api-1  Stopping
+ Container tfowners69018-api-1  Stopped
+ Container tfowners69018-api-1  Removing
+ Container tfowners69018-api-1  Removed
+ Container tfowners69018-db-1  Stopping
+ Container tfowners69018-db-1  Stopped
+ Container tfowners69018-db-1  Removing
+ Container tfowners69018-db-1  Removed
+ Image tfowners69018-worker:latest  Removing
+ Image tfowners69018-api:latest  Removing
+ Volume tfowners69018_pgdata  Removing
+ Network tfowners69018_default  Removing
+ Image tfowners69018-worker:latest  Removed
+ Volume tfowners69018_pgdata  Removed
+ Network tfowners69018_default  Removed
+ Image tfowners69018-api:latest  Removed
+exit=0

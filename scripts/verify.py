@@ -149,6 +149,8 @@ def verify_run(root, report=None):
     audit = (root / "audit.txt").read_text()
     packages = json.loads(audit[audit.index("\n[")+1:])
     assert "hits []" in audit and packages and not any(p["active"] for p in packages)
+    if report is not None:
+        assert f"{len(packages)} пакетов" in report
     print("packages", len(packages), "run", sha)
 
 
@@ -169,6 +171,14 @@ if __name__ == "__main__":
     aux = Path("evidence/aux.txt").read_text()
     assert re.findall(r"^ +exit= (\d+)$", aux, re.M) == ["0", "1", "0"] * 2
     assert "hits ['sample']" in aux and aux.count("error create / escaping / date") == 2
+    owners = Path("evidence/owners.txt").read_text()
+    assert owners.endswith("exit=0\n") and "PASS two owners" in owners
+    for user in ("alice", "bob"):
+        for verb in ("GET", "PATCH", "DELETE"):
+            assert re.search(rf"^{user} {verb} tasks/[a-f0-9-]+ 404$", owners, re.M)
+    assert len(re.findall(r"^None GET .* 401$", owners, re.M)) == 4
+    assert re.findall(r"git diff .* exit= (\d+)$", owners, re.M) == ["0", "1", "0"]
+    assert "gitignore PASS -> FAIL -> PASS" in owners
     matrix = report.split("## Матрица\n")[1].split("\n## ")[0]
     rows = [r for r in matrix.splitlines() if re.match(r"^\|[FSO]\d", r)]
     ids = re.findall(r"^\|([FSO]\d+) ", Path("REQUIREMENTS.md").read_text(), re.M)

@@ -58,3 +58,26 @@ unset COMPOSE_PROJECT_NAME TASKFLOW_PORT
 ```
 
 Отдельные проверки чувствительности сканера и интерфейса выполняются командами `python3 scripts/audit_guard.py` и `python3 scripts/ui_guard.py`.
+
+## Перепроверка
+
+Из корня обычного полного клона выполните `python3 scripts/verify.py`. Docker для чтения сохранённых доказательств не нужен. Требуется история Git для сравнения с версией испытанного приложения. Запускайте Python без `-O` и без PYTHONOPTIMIZE, поскольку проверки используют assert.
+
+Чтобы сверить также новый запуск лаборатории, выполните `python3 scripts/verify.py /путь/к/результатам`, подставив каталог с index.txt из lab.sh. Для нового запуска проверяются пороги из реестра. Числа могут отличаться от отчётных.
+
+Отдельный прогон F2, F3 и O4 с двумя владельцами требует свободного 18082 и пустого тома. Подоболочка сохраняет исходные переменные текущего терминала.
+
+```bash
+(
+  set -eu
+  export COMPOSE_PROJECT_NAME=tfowners$$ TASKFLOW_PORT=18082 COMPOSE_PARALLEL_LIMIT=1
+  python3 scripts/init_env.py
+  trap 'docker compose down -t 2 -v --rmi local' EXIT
+  docker compose up --wait -d --build
+  docker compose ps
+  python3 scripts/owners.py
+  python3 scripts/audit_guard.py
+)
+```
+
+Ожидаются PASS для обоих профилей и код 1 только в середине каждой контрольной серии сканера и Git.
