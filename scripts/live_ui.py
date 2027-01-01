@@ -21,10 +21,10 @@ def verify(sid):
 
     address = base.replace("://", "://alice:" + env["ALICE_PASSWORD"] + "@")
     request(sid + "/url", {"url": address})
-    wait("login", "document.querySelector('#add') && notice.textContent.includes('пока')")
-    js("document.querySelector('#add').click(); form.elements.title.value='Browser'; form.requestSubmit()")
+    wait("login", "document.querySelector('#add') && document.querySelector('#notice').textContent.includes('пока')")
+    js("document.querySelector('#add').click(); const form=document.querySelector('#taskform'); form.elements.title.value='Browser'; form.requestSubmit()")
     wait("create", "document.querySelector('article h3')?.textContent === 'Browser'")
-    js("document.querySelector('.edit').click(); form.elements.description.value='check'; form.requestSubmit()")
+    js("document.querySelector('.edit').click(); const form=document.querySelector('#taskform'); form.elements.description.value='check'; form.requestSubmit()")
     wait("patch", "document.querySelector('article p')?.textContent === 'check'")
     js("const s=document.querySelector('article select'); s.value='done'; s.dispatchEvent(new Event('change'))")
     wait("status", "document.querySelector('[data-filter=done] b').textContent === '1'")
