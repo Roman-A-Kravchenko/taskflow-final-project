@@ -23,3 +23,27 @@ with tempfile.TemporaryDirectory() as tmp:
         else:
             assert result.returncode == 0
     print("PASS -> FAIL -> PASS")
+
+# Distinguish the scanner's positive control above from removal of the actual
+# Git exclusion. Use a fresh index for each run, even after the failed check.
+rules = Path(".gitignore").read_text()
+assert rules.splitlines().count(".env") == 1
+with tempfile.TemporaryDirectory() as folder:
+    repo = Path(folder)
+    sp.run(["git", "init", "-q", folder], check=True)
+    (repo / ".env").write_text("P=synthetic-fixture\n")
+    for stage in ("before", "removed", "restored"):
+        (repo / ".gitignore").write_text(
+            rules.replace("\n.env\n", "\n") if stage == "removed" else rules)
+        env = dict(os.environ, LC_ALL="C", GIT_INDEX_FILE=str(repo / ".git" / stage))
+        cmd = ["git", "-c", "core.excludesFile=/dev/null", "add", "--all"]
+        sp.run(cmd, cwd=repo, env=env, check=True)
+        result = sp.run(["git", "diff", "--cached", "--exit-code", "--name-only", "--", ".env"],
+                        cwd=repo, env=env, capture_output=True, text=True)
+        code = result.returncode
+        assert result.stdout.strip() == (".env" if code else "") and not result.stderr
+        print(datetime.now(timezone.utc).isoformat(), stage, "git add --all",
+              "git diff --cached --exit-code --name-only -- .env",
+              "stdout=", repr(result.stdout), "exit=", code)
+        assert code == int(stage == "removed")
+    print("gitignore PASS -> FAIL -> PASS")
