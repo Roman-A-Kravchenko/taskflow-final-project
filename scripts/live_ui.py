@@ -17,10 +17,13 @@ def verify(sid):
                 print("PASS", label)
                 return
             time.sleep(.2)
+        print("state", js("return document.title"), js("return document.querySelector('#notice')?.textContent"))
         raise TimeoutError(label)
 
     address = base.replace("://", "://alice:" + env["ALICE_PASSWORD"] + "@")
-    request(sid + "/url", {"url": address})
+    # Authenticate first, then load the UI without credentials in its base URL.
+    request(sid + "/url", {"url": address + "/api/version"})
+    request(sid + "/url", {"url": base})
     wait("login", "document.querySelector('#add') && document.querySelector('#notice').textContent.includes('пока')")
     js("document.querySelector('#add').click(); const form=document.querySelector('#taskform'); form.elements.title.value='Browser'; form.requestSubmit()")
     wait("create", "document.querySelector('article h3')?.textContent === 'Browser'")
