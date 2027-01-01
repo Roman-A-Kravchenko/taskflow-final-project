@@ -27,6 +27,8 @@ if __name__ == "__main__":
     run("python3", "scripts/init_env.py")
     start("up", "-d", "--build", "--wait")
     from client import call
+    if "--browser" in sys.argv:
+        run("python3", "scripts/live_ui.py")
     item = call("tasks", "POST", {"title": "control"}, expected=201)
     run("docker", "compose", "stop")
     start("up", "-d", "--wait")
