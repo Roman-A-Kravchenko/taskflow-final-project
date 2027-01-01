@@ -1,0 +1,331 @@
+COMPOSE_PROJECT_NAME=tfclean33420 TASKFLOW_PORT=18081 python3 scripts/control.py --browser
+2027-01-01T21:12:05+05:00
+Linux aarch64
+               total        used        free      shared  buff/cache   available
+Mem:           4.2Gi       1.7Gi       982Mi        54Mi       1.7Gi       2.5Gi
+Swap:          7.9Gi       661Mi       7.2Gi
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           2.2G  3.5M  2.1G   1% /tmp
+Docker Compose version 2.40.3+ds1-0ubuntu1
+2027-01-01T21:12:05+0500 git rev-parse HEAD
+11e2a8c1aceff9ff19ec612cf78858138865f125
+2027-01-01T21:12:05+0500 git status --short
+2027-01-01T21:12:05+0500 python3 scripts/init_env.py
+Created local .env
+2027-01-01T21:12:05+0500 docker compose up -d --build --wait
+#1 [internal] load local bake definitions
+#1 reading from stdin 903B done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 540B done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.7s
+
+#4 [api internal] load .dockerignore
+#4 transferring context: 302B done
+#4 DONE 0.0s
+
+#5 [worker  1/10] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#5 DONE 0.0s
+
+#6 [worker internal] load build context
+#6 transferring context: 59.58kB done
+#6 DONE 0.0s
+
+#7 [worker  6/10] COPY worker.py ./
+#7 CACHED
+
+#8 [worker  4/10] RUN pip install --timeout 90 --no-cache-dir pip==26.3.1 && pip install --timeout 90 --no-cache-dir -r requirements.txt && useradd --create-home taskflow
+#8 CACHED
+
+#9 [worker  8/10] COPY migrations/ migrations/
+#9 CACHED
+
+#10 [worker  2/10] WORKDIR /srv
+#10 CACHED
+
+#11 [worker  9/10] COPY tests/ tests/
+#11 CACHED
+
+#12 [worker  7/10] COPY static/ static/
+#12 CACHED
+
+#13 [worker  3/10] COPY requirements.txt .
+#13 CACHED
+
+#14 [worker  5/10] COPY app/ app/
+#14 CACHED
+
+#15 [worker 10/10] COPY alembic.ini wsgi.py ./
+#15 CACHED
+
+#16 [worker] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:2b41357c70864affb4c8f83e80f0a261bb539db23983efcc2dbebcb85c5f1736 0.0s done
+#16 exporting config sha256:9d2f47c2234e1fbbdd99a136fb2d1acec2732cfd92a431e6dca96bb897fc7c7f 0.0s done
+#16 exporting attestation manifest sha256:3fe7a8d2326a0d1434a7fd990031c06486cc781d60ff74f3681f1e6c3a4c48fb
+#16 exporting attestation manifest sha256:3fe7a8d2326a0d1434a7fd990031c06486cc781d60ff74f3681f1e6c3a4c48fb 0.0s done
+#16 exporting manifest list sha256:d0d85402c4189c57cb6688b1bc384dd95cfda4e4b80aa20ecb0bb8e070f02f31 0.0s done
+#16 naming to docker.io/library/tfclean33420-worker:latest done
+#16 unpacking to docker.io/library/tfclean33420-worker:latest
+#16 unpacking to docker.io/library/tfclean33420-worker:latest 0.6s done
+#16 DONE 0.7s
+
+#17 [api] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:16a61c7da808202d7bb95ce247c2cc9a868168136fd654bfb3046f3dc376e8d0 0.0s done
+#17 exporting config sha256:051fdbbe10c27eb0b44b10591a1d504bb7d48956cccf9ee294bb940d4bfe1762 0.0s done
+#17 exporting attestation manifest sha256:5bb577a77d681c4998ff995f902bca14ca086837923bc9d6e322da71b4c43672 0.0s done
+#17 exporting manifest list sha256:53bf0e928366cfbf0b906ec3c5b131e9bf32d55f41b2222247a5d601319b4869 0.0s done
+#17 naming to docker.io/library/tfclean33420-api:latest done
+#17 unpacking to docker.io/library/tfclean33420-api:latest 0.6s done
+#17 DONE 0.7s
+
+#18 [worker] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [api] resolving provenance for metadata file
+#19 DONE 0.0s
+ tfclean33420-api  Built
+ tfclean33420-worker  Built
+ Network tfclean33420_default  Creating
+ Network tfclean33420_default  Created
+ Volume tfclean33420_pgdata  Creating
+ Volume tfclean33420_pgdata  Created
+ Container tfclean33420-db-1  Creating
+ Container tfclean33420-db-1  Created
+ Container tfclean33420-api-1  Creating
+ Container tfclean33420-api-1  Created
+ Container tfclean33420-worker-1  Creating
+ Container tfclean33420-worker-1  Created
+ Container tfclean33420-db-1  Starting
+ Container tfclean33420-db-1  Started
+ Container tfclean33420-db-1  Waiting
+ Container tfclean33420-db-1  Healthy
+ Container tfclean33420-api-1  Starting
+ Container tfclean33420-api-1  Started
+ Container tfclean33420-api-1  Waiting
+ Container tfclean33420-api-1  Healthy
+ Container tfclean33420-worker-1  Starting
+ Container tfclean33420-worker-1  Started
+ Container tfclean33420-api-1  Waiting
+ Container tfclean33420-worker-1  Waiting
+ Container tfclean33420-db-1  Waiting
+ Container tfclean33420-db-1  Healthy
+ Container tfclean33420-api-1  Healthy
+ Container tfclean33420-worker-1  Healthy
+{'healthy': True, 'lag_s': 0.131903, 'oldest_s': 0.0, 'pending': 0}
+ready_s 12.324337499999956
+2027-01-01T21:12:18+0500 python3 scripts/live_ui.py
+154.0
+PASS login
+PASS create
+PASS patch
+PASS status
+PASS delete
+PASS history
+2027-01-01T21:12:25+0500 docker compose stop
+ Container tfclean33420-worker-1  Stopping
+ Container tfclean33420-worker-1  Stopped
+ Container tfclean33420-api-1  Stopping
+ Container tfclean33420-api-1  Stopped
+ Container tfclean33420-db-1  Stopping
+ Container tfclean33420-db-1  Stopped
+2027-01-01T21:12:36+0500 docker compose up -d --wait
+ Container tfclean33420-db-1  Starting
+ Container tfclean33420-db-1  Started
+ Container tfclean33420-db-1  Waiting
+ Container tfclean33420-db-1  Healthy
+ Container tfclean33420-api-1  Starting
+ Container tfclean33420-api-1  Started
+ Container tfclean33420-api-1  Waiting
+ Container tfclean33420-api-1  Healthy
+ Container tfclean33420-worker-1  Starting
+ Container tfclean33420-worker-1  Started
+ Container tfclean33420-api-1  Waiting
+ Container tfclean33420-worker-1  Waiting
+ Container tfclean33420-db-1  Waiting
+ Container tfclean33420-db-1  Healthy
+ Container tfclean33420-api-1  Healthy
+ Container tfclean33420-worker-1  Healthy
+{'healthy': True, 'lag_s': 0.539579, 'oldest_s': 0.0, 'pending': 0}
+ready_s 10.867821835999848
+{'created_at': '2027-01-01T16:12:25.235399+00:00', 'description': '', 'due_date': None, 'id': '30202279-ff6f-4fe2-9c2f-bb9a7f9808d4', 'status': 'new', 'title': 'control', 'updated_at': '2027-01-01T16:12:25.235402+00:00', 'version': 1}
+2027-01-01T21:12:47+0500 python3 scripts/check_history.py
+{'items': [{'action': 'deleted', 'changes': {'description': ['Практика', None], 'status': ['done', None], 'title': ['Сдать отчёт', None]}, 'created_at': '2027-01-01T16:12:47.162000+00:00', 'event_id': 'f22bdb99-c78a-4a93-b329-7efb3029616c', 'payload': {'before': {'created_at': '2027-01-01T16:12:47.147181+00:00', 'description': 'Практика', 'due_date': None, 'id': '21b97c52-a7d5-463b-b5d1-f34bd1b3cb31', 'status': 'done', 'title': 'Сдать отчёт', 'updated_at': '2027-01-01T16:12:47.158178+00:00', 'version': 2}}, 'task_id': '21b97c52-a7d5-463b-b5d1-f34bd1b3cb31'}, {'action': 'updated', 'changes': {'status': ['new', 'done']}, 'created_at': '2027-01-01T16:12:47.158932+00:00', 'event_id': '7a63c2c3-4696-4ee0-846e-1f9b75424feb', 'payload': {'after': {'created_at': '2027-01-01T16:12:47.147181+00:00', 'description': 'Практика', 'due_date': None, 'id': '21b97c52-a7d5-463b-b5d1-f34bd1b3cb31', 'status': 'done', 'title': 'Сдать отчёт', 'updated_at': '2027-01-01T16:12:47.158178+00:00', 'version': 2}, 'before': {'created_at': '2027-01-01T16:12:47.147181+00:00', 'description': 'Практика', 'due_date': None, 'id': '21b97c52-a7d5-463b-b5d1-f34bd1b3cb31', 'status': 'new', 'title': 'Сдать отчёт', 'updated_at': '2027-01-01T16:12:47.147183+00:00', 'version': 1}}, 'task_id': '21b97c52-a7d5-463b-b5d1-f34bd1b3cb31'}, {'action': 'created', 'changes': {'description': [None, 'Практика'], 'status': [None, 'new'], 'title': [None, 'Сдать отчёт']}, 'created_at': '2027-01-01T16:12:47.148541+00:00', 'event_id': '947a3585-1bc3-48b8-a18f-f18f0cfe27d0', 'payload': {'after': {'created_at': '2027-01-01T16:12:47.147181+00:00', 'description': 'Практика', 'due_date': None, 'id': '21b97c52-a7d5-463b-b5d1-f34bd1b3cb31', 'status': 'new', 'title': 'Сдать отчёт', 'updated_at': '2027-01-01T16:12:47.147183+00:00', 'version': 1}}, 'task_id': '21b97c52-a7d5-463b-b5d1-f34bd1b3cb31'}], 'page': 1, 'pending': 0, 'per_page': 10, 'total': 3}
+PASS 21b97c52-a7d5-463b-b5d1-f34bd1b3cb31 created, updated, deleted
+2027-01-01T21:12:48+0500 docker compose exec -T api python -m unittest discover -s tests -v
+test_crud (test_api.TestAPI.test_crud) ... {"time": "2027-01-01T16:12:49.033867+00:00", "request_id": "c4dc315b-85a0-4705-b035-7cc0d577e2a6", "route": "/health", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 14.39}
+{"time": "2027-01-01T16:12:49.037655+00:00", "request_id": "561a41eb-92ba-443f-a98c-533c389a3a6c", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 3.41}
+{"time": "2027-01-01T16:12:49.039537+00:00", "request_id": "120029eb-0a02-4dc3-9ab8-225d060be682", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.51}
+{"time": "2027-01-01T16:12:49.044253+00:00", "request_id": "2eedea82-cfda-4f4a-b1ba-53ce3281537c", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "f44e07751623", "ms": 4.47}
+{"time": "2027-01-01T16:12:49.051182+00:00", "request_id": "d8dad31c-6a89-49a8-9592-bff6413c6ea3", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 6.48}
+{"time": "2027-01-01T16:12:49.053150+00:00", "request_id": "8a50c8ec-7704-4222-ad69-6aa0cd846158", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 204, "instance": "f44e07751623", "ms": 1.72}
+{"time": "2027-01-01T16:12:49.054048+00:00", "request_id": "4f1167bc-e5df-4e9c-9e92-5a1a1e1d935b", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 404, "instance": "f44e07751623", "ms": 0.74}
+{"time": "2027-01-01T16:12:49.055937+00:00", "request_id": "1c7d6c75-13a0-420d-a4e9-de0f3f819d19", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.68}
+ok
+test_invalid (test_api.TestAPI.test_invalid) ... /usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047aef9c10> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:12:49.070096+00:00", "request_id": "8b9849f8-49da-42b6-b77f-1e997facb729", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "f44e07751623", "ms": 0.14}
+{"time": "2027-01-01T16:12:49.070427+00:00", "request_id": "657b40ba-ecde-4060-b0a4-e45e52efb6aa", "route": "/api/tasks", "method": "GET", "status": 422, "instance": "f44e07751623", "ms": 0.1}
+{"time": "2027-01-01T16:12:49.070759+00:00", "request_id": "f450eb9d-8dfa-4ea3-aef9-ddfcf7f94c0a", "route": "/api/tasks", "method": "POST", "status": 400, "instance": "f44e07751623", "ms": 0.15}
+ok
+test_bad_pages (test_domain.TaskValidation.test_bad_pages) ... ok
+test_clear_date (test_domain.TaskValidation.test_clear_date) ... ok
+test_create (test_domain.TaskValidation.test_create) ... ok
+test_date (test_domain.TaskValidation.test_date) ... ok
+test_invalid (test_domain.TaskValidation.test_invalid) ... ok
+test_pages (test_domain.TaskValidation.test_pages) ... ok
+test_partial (test_domain.TaskValidation.test_partial) ... ok
+test_age (test_guards.Guards.test_age) ... {"time": "2027-01-01T16:12:49.128842+00:00", "request_id": "3937bdc3-78d0-45d2-bc3c-ec05df7ae9af", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 13.35}
+{"time": "2027-01-01T16:12:49.132073+00:00", "request_id": "912dfa69-0a5b-46f6-899e-04bbfac4bf41", "route": "/api/worker", "method": "GET", "status": 503, "instance": "f44e07751623", "ms": 1.22}
+ok
+test_alarm (test_guards.Guards.test_alarm) ... {"time": "2027-01-01T16:12:49.182364+00:00", "request_id": "fb0b12e4-3f10-4eb4-9860-b027d3e4359b", "route": "/api/worker", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 6.71}
+{"time": "2027-01-01T16:12:49.184073+00:00", "request_id": "edc4e7d4-7249-4c7f-8697-5c2e38c545c8", "route": "/api/worker", "method": "GET", "status": 503, "instance": "f44e07751623", "ms": 0.6}
+ok
+test_atomic (test_guards.Guards.test_atomic) ... {"request_id": "c84e444e-3124-403e-bc47-3129e4e17d42", "exception": "IntegrityError"}
+{"time": "2027-01-01T16:12:49.242366+00:00", "request_id": "c84e444e-3124-403e-bc47-3129e4e17d42", "route": "/api/tasks", "method": "POST", "status": 503, "instance": "f44e07751623", "ms": 8.12}
+{"time": "2027-01-01T16:12:49.246419+00:00", "request_id": "f4e771b8-3b43-427f-951e-b015348c051a", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 3.75}
+ok
+test_auth (test_guards.Guards.test_auth) ... {"time": "2027-01-01T16:12:49.307234+00:00", "request_id": "5cc4975c-74cb-4b01-8da7-13a86806cc4d", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 12.14}
+{"time": "2027-01-01T16:12:49.307788+00:00", "request_id": "dc0b509a-d9ea-4393-ac6f-16c0936060f5", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.12}
+{"time": "2027-01-01T16:12:49.308209+00:00", "request_id": "8f0c176b-6118-453b-83b2-4fb7bb64560a", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.08}
+{"time": "2027-01-01T16:12:49.308681+00:00", "request_id": "d879313f-3e66-4025-a5f6-7b1b722f2f1e", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.05}
+{"time": "2027-01-01T16:12:49.308852+00:00", "request_id": "ff045631-7311-4861-8f01-0fd616370e7e", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.03}
+{"time": "2027-01-01T16:12:49.309001+00:00", "request_id": "99aaf529-6dc0-45b7-a7d8-4ccc13758259", "route": "/api/history", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.03}
+{"time": "2027-01-01T16:12:49.309135+00:00", "request_id": "c17b7fe7-43c5-41a3-b9e0-613cc16a4921", "route": "/api/history", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.03}
+{"time": "2027-01-01T16:12:49.309276+00:00", "request_id": "c3b804f6-d15a-416e-984d-117549a4a0da", "route": "/api/worker", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.02}
+{"time": "2027-01-01T16:12:49.309497+00:00", "request_id": "82b158fe-c58c-4ce5-9fa1-f8d578f2d1d2", "route": "/api/worker", "method": "GET", "status": 401, "instance": "f44e07751623", "ms": 0.03}
+{"time": "2027-01-01T16:12:49.309665+00:00", "request_id": "f0ab4ab6-9d96-4825-9e08-523e3965cf07", "route": "/api/tasks", "method": "POST", "status": 401, "instance": "f44e07751623", "ms": 0.03}
+ok
+test_detail (test_guards.Guards.test_detail) ... /usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047af3f920> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047af46e70> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047add5880> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:12:49.380398+00:00", "request_id": "2a7407be-8dc6-4561-a68d-2c5e4c632d19", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 10.81}
+{"time": "2027-01-01T16:12:49.382045+00:00", "request_id": "04e06d4a-4ead-4d49-a585-2610ea5874a7", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 404, "instance": "f44e07751623", "ms": 1.31}
+{"time": "2027-01-01T16:12:49.383651+00:00", "request_id": "4bf3314f-2858-4cda-a3d1-a9f324656a05", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 404, "instance": "f44e07751623", "ms": 1.37}
+{"time": "2027-01-01T16:12:49.384751+00:00", "request_id": "70ce677d-9682-44bf-9d60-1b7712b5889f", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 404, "instance": "f44e07751623", "ms": 0.81}
+{"time": "2027-01-01T16:12:49.385586+00:00", "request_id": "567ec574-4838-4d15-b8b2-863ea03ae091", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 0.65}
+ok
+test_input (test_guards.Guards.test_input) ... {"time": "2027-01-01T16:12:49.423788+00:00", "request_id": "8b7df4ea-304a-4a7c-87d8-4e896019a42e", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "f44e07751623", "ms": 0.1}
+{"time": "2027-01-01T16:12:49.424073+00:00", "request_id": "42a66633-81ac-4f66-adc6-06c96e984304", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "f44e07751623", "ms": 0.06}
+{"time": "2027-01-01T16:12:49.424313+00:00", "request_id": "17f013ce-e6fd-45bf-8d06-78c4e942cef2", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "f44e07751623", "ms": 0.07}
+{"time": "2027-01-01T16:12:49.424558+00:00", "request_id": "c7d9704c-7fe1-4940-8a2b-efc1b1dc9870", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "f44e07751623", "ms": 0.05}
+{"time": "2027-01-01T16:12:49.424840+00:00", "request_id": "336eaccb-6122-4357-aa12-440b5f8b6e11", "route": "/api/tasks", "method": "GET", "status": 422, "instance": "f44e07751623", "ms": 0.12}
+{"time": "2027-01-01T16:12:49.434941+00:00", "request_id": "0476ee57-b90d-4aa2-b5ce-095da8eb24dc", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 9.96}
+ok
+test_journal (test_guards.Guards.test_journal) ... {"time": "2027-01-01T16:12:49.481401+00:00", "request_id": "9c9f7c65-e804-482e-9c5d-6d665acd17ec", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 9.05}
+{"time": "2027-01-01T16:12:49.489721+00:00", "request_id": "1de8c46f-7d7e-4c81-a853-6c8674861852", "route": "/api/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 3.19}
+{"time": "2027-01-01T16:12:49.491612+00:00", "request_id": "b60c9160-94af-4e8d-982c-fb68c1f0f7b4", "route": "/api/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.68}
+{"time": "2027-01-01T16:12:49.493746+00:00", "request_id": "5de2b03f-c7bf-4573-8e30-fa7424ea5c17", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.91}
+{"time": "2027-01-01T16:12:49.495350+00:00", "request_id": "641aedd4-d529-4ce5-9ac4-27b6ab101a40", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.36}
+{"time": "2027-01-01T16:12:49.497302+00:00", "request_id": "f2583f24-c8a6-404a-8ad6-345a983baeb5", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 204, "instance": "f44e07751623", "ms": 1.69}
+{"time": "2027-01-01T16:12:49.500903+00:00", "request_id": "fd5c2fc2-9b89-44e1-b33a-88ed1e74a07d", "route": "/api/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.27}
+{"time": "2027-01-01T16:12:49.502137+00:00", "request_id": "cdbdc22a-347d-45a1-8c80-0c624a89b1db", "route": "/api/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.03}
+{"time": "2027-01-01T16:12:49.503823+00:00", "request_id": "b7cd1fde-e018-4564-b986-a926b3eb6382", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.34}
+{"time": "2027-01-01T16:12:49.505060+00:00", "request_id": "40cd7fc7-2324-4100-a4a1-68e9750cf946", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.01}
+ok
+test_list (test_guards.Guards.test_list) ... {"time": "2027-01-01T16:12:49.559899+00:00", "request_id": "6de5a65f-7425-4f7c-a0f6-c92cfbc31344", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 12.14}
+{"time": "2027-01-01T16:12:49.563786+00:00", "request_id": "3d9073d5-6100-45c5-b01c-bbaacddfb0eb", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 3.33}
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047af4dc40> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047af40dd0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047aef9010> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:12:49.568725+00:00", "request_id": "d150d4ce-c318-4e9c-8172-ccd0e8d4ac50", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 4.71}
+ok
+test_operator (test_guards.Guards.test_operator) ... {"time": "2027-01-01T16:12:49.629791+00:00", "request_id": "9198cb30-ae09-43c1-80c8-4e0204af8482", "route": "/api/worker", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 8.36}
+{"time": "2027-01-01T16:12:49.630164+00:00", "request_id": "4a551951-6c95-46c3-84af-0edb618a4cdd", "route": "/api/worker", "method": "GET", "status": 403, "instance": "f44e07751623", "ms": 0.11}
+ok
+test_pages (test_guards.Guards.test_pages) ... {"time": "2027-01-01T16:12:49.682495+00:00", "request_id": "741ec1cc-c24f-4842-8fee-afc2f2721618", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 10.08}
+{"time": "2027-01-01T16:12:49.684193+00:00", "request_id": "96e22738-e347-44f5-ab58-399ef9946a5b", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 1.4}
+{"time": "2027-01-01T16:12:49.687336+00:00", "request_id": "0cd067bd-3ba6-44ff-8e32-d7d109193991", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 2.85}
+{"time": "2027-01-01T16:12:49.688796+00:00", "request_id": "8c3cd679-3aee-4b68-8559-165742374ee4", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.22}
+{"time": "2027-01-01T16:12:49.691128+00:00", "request_id": "7406d5cd-c000-40cc-ae84-dc78d9bca340", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 2.14}
+{"time": "2027-01-01T16:12:49.692336+00:00", "request_id": "cf109fbb-2120-46e4-825d-7bb9c9c2da38", "route": "/api/statistics", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.0}
+ok
+test_pending (test_guards.Guards.test_pending) ... {"time": "2027-01-01T16:12:49.748953+00:00", "request_id": "f3ee84aa-b1e3-4d53-b36d-6c952f146413", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 11.23}
+{"time": "2027-01-01T16:12:49.752931+00:00", "request_id": "f41db495-86fb-4172-a7c8-9f60133d3f79", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 3.65}
+ok
+test_race (test_guards.Guards.test_race) ... {"time": "2027-01-01T16:12:49.800486+00:00", "request_id": "68113a06-9203-47a4-a9a0-bbfdf699fb6a", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 9.41}
+{"time": "2027-01-01T16:12:49.804605+00:00", "request_id": "628044d0-41cb-41b6-864c-5a03519808f0", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "f44e07751623", "ms": 3.59}
+{"time": "2027-01-01T16:12:49.813187+00:00", "request_id": "7f01d2a5-22b2-4a5c-88f0-7f76db74418a", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 412, "instance": "f44e07751623", "ms": 11.27}
+race [(200, 'left'), (412, 'right')]
+{"time": "2027-01-01T16:12:49.814922+00:00", "request_id": "de75af9d-5fbb-423c-8047-e0ea672d15a4", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.22}
+ok
+test_ready (test_guards.Guards.test_ready) ... {"request_id": "42fd2d04-26f5-482e-9c6f-f9ba647e2fc5", "exception": "ProgrammingError"}
+{"time": "2027-01-01T16:12:49.865811+00:00", "request_id": "42fd2d04-26f5-482e-9c6f-f9ba647e2fc5", "route": "/health", "method": "GET", "status": 503, "instance": "f44e07751623", "ms": 7.88}
+ok
+test_replay (test_guards.Guards.test_replay) ... /usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047c2fbda0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047af43bf0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047ace6540> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047ad03230> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047ad01a60> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:12:49.916323+00:00", "request_id": "26683068-a553-4b19-b0f8-fac75c46c895", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 11.26}
+{"time": "2027-01-01T16:12:49.924068+00:00", "request_id": "fb0fd39b-da00-446a-ad83-0f5e8ed91dd6", "route": "/api/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 3.09}
+deliveries=2, history rows= 1
+{"time": "2027-01-01T16:12:49.928875+00:00", "request_id": "03ccf952-9db8-4e94-87b0-69607a052d87", "route": "/api/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.61}
+ok
+test_required (test_guards.Guards.test_required) ... {"time": "2027-01-01T16:12:49.977152+00:00", "request_id": "c5c29610-d7df-4fba-9ab8-53335a8065d2", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 8.61}
+{"time": "2027-01-01T16:12:49.979056+00:00", "request_id": "f96de54c-0ee6-4d79-956a-f9cf6448de46", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 428, "instance": "f44e07751623", "ms": 1.57}
+ok
+test_retry (test_guards.Guards.test_retry) ... {"time": "2027-01-01T16:12:50.040423+00:00", "request_id": "cea8687b-214b-4d26-9521-25c8d465c756", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 9.33}
+{"time": "2027-01-01T16:12:50.053683+00:00", "request_id": "4ad029bf-3f91-4873-9c6d-87681e305156", "route": "/api/history", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 4.35}
+ok
+test_stats (test_guards.Guards.test_stats) ... {"time": "2027-01-01T16:12:50.118044+00:00", "request_id": "1af38062-2ca9-4c4d-99a7-9262e0465f55", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 17.12}
+{"time": "2027-01-01T16:12:50.121336+00:00", "request_id": "99da96df-85d3-4b79-ac15-623a75f8dca2", "route": "/api/statistics", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 3.01}
+ok
+test_version (test_guards.Guards.test_version) ... {"time": "2027-01-01T16:12:50.182654+00:00", "request_id": "98db7c4a-463a-4f87-9712-23c7e0ddef41", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "f44e07751623", "ms": 13.41}
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047ace50a0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047af42c30> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047aef90a0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xf9047ad5acf0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:12:50.191942+00:00", "request_id": "44d8d2c0-b19f-47c4-bb77-c2d091c068ac", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "f44e07751623", "ms": 8.88}
+{"time": "2027-01-01T16:12:50.193303+00:00", "request_id": "7a2cbbe4-5333-441b-9edb-09fd010d5215", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 412, "instance": "f44e07751623", "ms": 1.07}
+{"time": "2027-01-01T16:12:50.194705+00:00", "request_id": "23239a73-596a-4937-ab31-341109e00089", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 412, "instance": "f44e07751623", "ms": 1.14}
+{"time": "2027-01-01T16:12:50.195917+00:00", "request_id": "60c0ef50-7cfb-4c41-b3bb-e8cae1578c63", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "f44e07751623", "ms": 1.0}
+ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.264s
+
+OK
+2027-01-01T21:12:50+05:00
+ Container tfclean33420-worker-1  Stopping
+ Container tfclean33420-worker-1  Stopped
+ Container tfclean33420-worker-1  Removing
+ Container tfclean33420-worker-1  Removed
+ Container tfclean33420-api-1  Stopping
+ Container tfclean33420-api-1  Stopped
+ Container tfclean33420-api-1  Removing
+ Container tfclean33420-api-1  Removed
+ Container tfclean33420-db-1  Stopping
+ Container tfclean33420-db-1  Stopped
+ Container tfclean33420-db-1  Removing
+ Container tfclean33420-db-1  Removed
+ Image tfclean33420-api:latest  Removing
+ Image tfclean33420-worker:latest  Removing
+ Network tfclean33420_default  Removing
+ Volume tfclean33420_pgdata  Removing
+ Volume tfclean33420_pgdata  Removed
+ Network tfclean33420_default  Removed
+ Image tfclean33420-api:latest  Removed
+ Image tfclean33420-worker:latest  Removed
+exit=0

@@ -36,7 +36,7 @@ def verify_load(data):
 
 def verify_links():
     count = 0
-    for doc in Path(".").glob("*.md"):
+    for doc in [*Path(".").glob("*.md"), Path("evidence/README.md")]:
         for target in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
             if target.startswith("https://"):
                 continue
@@ -58,13 +58,28 @@ if __name__ == "__main__":
     sha = index.splitlines()[0]
     sp.run(["git", "diff", "--exit-code", sha, "HEAD", "--", "app", "static", "worker.py",
             "migrations", "requirements.txt", "Dockerfile", "docker-compose.yml", "tests"], check=True)
+    verify_load(Path("evidence/first/load.txt").read_text())
     verify_load((root / "load.txt").read_text())
+    control = Path("evidence/control.txt").read_text()
+    starts = re.findall(r"^ready_s ([0-9.]+)", control, re.M)
+    assert len(starts) == 2 and max(map(float, starts)) <= 180
+    assert "PASS history" in control and "Ran 27 tests" in control and control.endswith("exit=0\n")
+    audit = (root / "audit.txt").read_text()
+    assert "hits []" in audit and audit.count('"active": []') == 15
+    assert Path("evidence/aux.txt").read_text().count("PASS -> FAIL -> PASS") == 2
     mutations = (root / "mutations.txt").read_text()
     assert mutations.count("PASS -> FAIL -> PASS") == mutations.count("FAILED (failures=1)") == 22
     drill = (root / "drill.txt").read_text()
     assert "lost=0 duplicates=0" in drill and "differences=0" in drill
     pairs = re.findall(r" (\d+\|[a-f0-9]{32})$", drill, re.M)
     assert len(pairs) == 6 and pairs[:3] == pairs[3:]
+    reported = Path("REPORT.md").read_text()
+    for line in (root / "load.txt").read_text().splitlines():
+        if line.startswith("SUMMARY "):
+            result = json.loads(line[8:])
+            for group in ("all", "search"):
+                for key in ("p50", "p95", "p99"):
+                    assert str(result[group][key]).replace(".", ",") in reported
     matrix = Path("REPORT.md").read_text().split("## Матрица\n")[1].split("\n## ")[0]
     rows = [r for r in matrix.splitlines() if re.match(r"^\|[FSO]\d", r)]
     assert len(rows) == 15 and all(row.count("|") == 9 and row.count("](") >= 3 for row in rows)
