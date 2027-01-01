@@ -5,12 +5,13 @@ const rows = $("#rows"), notice = $("#notice"), filters = [...document.querySele
 const pageSize = 10;
 let page = 1, statusFilter = "", current, timer, requestNumber = 0, saving = false;
 
-async function api(url, method = "GET", data) {
+async function api(url, method = "GET", data, version) {
   const options = {method, cache: "no-store", signal: AbortSignal.timeout(12000)};
   if (data) {
     options.headers = {"Content-Type": "application/json"};
     options.body = JSON.stringify(data);
   }
+  if (version) options.headers = {...options.headers, "If-Match": `"${version}"`};
   let response;
   try {
     response = await fetch("/api/" + url, options);
@@ -63,7 +64,7 @@ function render(task) {
   select.onchange = async () => {
     select.disabled = true;
     try {
-      await api("tasks/" + task.id, "PATCH", {status:select.value});
+      await api("tasks/" + task.id, "PATCH", {status:select.value}, task.version);
       await refresh();
     } catch (error) {
       select.value = task.status;
@@ -131,7 +132,7 @@ for (const dialog of [editor, removeDialog]) {
     buttons.forEach(b => b.disabled = true);
     try {
       if (dialog === removeDialog) {
-        await api("tasks/" + current.id, "DELETE");
+        await api("tasks/" + current.id, "DELETE", null, current.version);
       } else {
         const data = Object.fromEntries(new FormData(form));
         data.title = data.title.trim();
@@ -139,7 +140,7 @@ for (const dialog of [editor, removeDialog]) {
         data.due_date = data.due_date || null;
         if (current) {
           for (const key of Object.keys(data)) if (data[key] === current[key]) delete data[key];
-          if (Object.keys(data).length) await api("tasks/" + current.id, "PATCH", data);
+          if (Object.keys(data).length) await api("tasks/" + current.id, "PATCH", data, current.version);
         } else {
           await api("tasks", "POST", data);
           choose("");
@@ -186,7 +187,7 @@ function renderEvent(item) {
   box.append(title, stamp);
   const statuses = {new:"Новая", in_progress:"В работе", done:"Выполнена"};
   for (const [field, label] of Object.entries(fields)) {
-    if (before && after && before[field] === after[field]) continue;
+    if (item.changes ? !(field in item.changes) : before && after && before[field] === after[field]) continue;
     const value = task => field === "status" ? statuses[task[field]] : task[field] || "—";
     const line = document.createElement("p");
     line.textContent = label + ": " + [before, after].filter(Boolean).map(value).join(" → ");

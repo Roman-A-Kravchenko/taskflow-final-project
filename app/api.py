@@ -1,3 +1,4 @@
+import hmac
 import json
 import os
 import socket
@@ -8,7 +9,7 @@ from flask import Flask, request, g, render_template
 from sqlalchemy import select, func
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import sessionmaker
-from werkzeug.exceptions import HTTPException, NotFound
+from werkzeug.exceptions import HTTPException, NotFound, Forbidden
 
 from app.domain import validate, pagination, Invalid, STATUSES
 from app.models import Task, Event, utcnow, engine
@@ -16,12 +17,12 @@ from app.history import register
 
 
 def create_app():
-    assets = os.getenv("STATIC_BASE_URL", "").rstrip("/")
-    app = Flask(__name__, static_folder=None if assets else "../static", static_url_path="/static")
+    passwords = {name: os.environ[name.upper() + "_PASSWORD"] for name in ("alice", "bob")}
+    app = Flask(__name__, static_folder="../static", static_url_path="/static")
 
     @app.get("/")
     def index():
-        return render_template("index.html", assets=assets or "/static")
+        return render_template("index.html", assets="/static")
     app.config["MAX_CONTENT_LENGTH"] = 65536
     sessions = sessionmaker(engine())
     register(app, sessions)
@@ -31,9 +32,21 @@ def create_app():
     def start():
         g.start = time.monotonic()
         g.rid = str(uuid4())
+        if request.path == "/health" or request.endpoint == "static":
+            return
+        auth = request.authorization
+        if not (auth and auth.type == "basic" and auth.username in passwords
+                and auth.password and hmac.compare_digest(
+                    auth.password.encode(), passwords[auth.username].encode())):
+            return {"error": "Требуется вход"}, 401, {"WWW-Authenticate": 'Basic realm="TaskFlow"'}
+        g.owner = auth.username
+        if request.endpoint == "worker" and g.owner != "alice":
+            raise Forbidden()
+
 
     @app.after_request
     def log(response):
+        response.headers["Cache-Control"] = "no-store"
         response.headers["X-Request-ID"] = g.rid
         print(json.dumps(dict(time=utcnow().isoformat(), request_id=g.rid,
                               route=str(request.url_rule), method=request.method,
@@ -64,18 +77,20 @@ def create_app():
 
     @app.get("/api/version")
     def version():
-        return {"version": os.getenv("APP_VERSION", "0.3.0"), "instance": instance}
+        return {"version": os.getenv("APP_VERSION", "1.0.0"), "instance": instance}
 
     @app.get("/api/tasks")
     def tasks():
         page, size = pagination(request.args)
-        stmt = select(Task)
+        stmt = select(Task).where(Task.owner == g.owner)
         status = request.args.get("status")
         if status is not None:
             if status not in STATUSES:
                 raise Invalid("Неизвестный статус")
             stmt = stmt.where(Task.status == status)
         query = request.args.get("q", "").strip()
+        if "\x00" in query:
+            raise Invalid("Недопустимый поиск")
         if query:
             stmt = stmt.where(Task.title.icontains(query, autoescape=True))
         with sessions() as db:
@@ -88,17 +103,17 @@ def create_app():
     @app.get("/api/statistics")
     def statistics():
         with sessions() as db:
-            counts = dict(db.execute(select(Task.status, func.count()).group_by(Task.status)).all())
+            counts = dict(db.execute(select(Task.status, func.count()).where(Task.owner == g.owner).group_by(Task.status)).all())
         return dict(total=sum(counts.values()), **{key: counts.get(key, 0) for key in STATUSES})
 
     @app.post("/api/tasks")
     def create():
-        task = Task(**validate(request.get_json()))
+        task = Task(owner=g.owner, **validate(request.get_json()))
         with sessions.begin() as db:
             db.add(task)
             db.flush()
             result = task.json()
-            db.add(Event(task_id=task.id, action="created", payload={"after": result}))
+            db.add(Event(owner=g.owner, task_id=task.id, action="created", payload={"after": result}))
         return result, 201, {"Location": "/api/tasks/" + result["id"]}
 
     @app.route("/api/tasks/<uuid:task_id>", methods=["GET", "PATCH", "DELETE"])
@@ -106,19 +121,25 @@ def create_app():
         changes = validate(request.get_json(), partial=True) if request.method == "PATCH" else {}
         with sessions.begin() as db:
             task = db.get(Task, task_id, with_for_update=request.method in ("PATCH", "DELETE"))
-            if task is None:
+            if task is None or task.owner != g.owner:
                 raise NotFound("Задача не найдена")
+            if request.method in ("PATCH", "DELETE"):
+                if "If-Match" not in request.headers:
+                    return {"error": "Укажите версию задачи"}, 428
+                if request.headers.get("If-Match") != f'"{task.version}"':
+                    return {"error": "Задача изменилась. Обновите список."}, 412
             before = task.json()
             if request.method == "DELETE":
-                db.add(Event(task_id=task_id, action="deleted", payload={"before": before}))
+                db.add(Event(owner=g.owner, task_id=task_id, action="deleted", payload={"before": before}))
                 db.delete(task)
                 return "", 204
             if changes:
                 for key, value in changes.items():
                     setattr(task, key, value)
+                task.version += 1
                 task.updated_at = utcnow()
-                db.add(Event(task_id=task_id, action="updated",
+                db.add(Event(owner=g.owner, task_id=task_id, action="updated",
                              payload={"before": before, "after": task.json()}))
-            return task.json()
+            return task.json(), 200, {"ETag": f'"{task.version}"'}
 
     return app

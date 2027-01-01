@@ -9,5 +9,6 @@ except FileExistsError:
     print("Existing .env preserved")
 else:
     with os.fdopen(fd, "w", encoding="ascii") as stream:
-        stream.write("POSTGRES_PASSWORD=" + secrets.token_hex(24) + "\n")
+        for name in ("POSTGRES", "ALICE", "BOB"):
+            stream.write(name + "_PASSWORD=" + secrets.token_hex(18) + "\n")
     print("Created local .env")

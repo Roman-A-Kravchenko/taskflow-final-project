@@ -1,16 +1,10 @@
-FROM python:3.12-slim AS emulator
-RUN pip install --no-cache-dir "moto[server]==5.1.17"
-USER nobody
-CMD ["moto_server", "-H", "0.0.0.0", "-p", "5000"]
-
 FROM python:3.12-slim AS backend
 WORKDIR /srv
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home taskflow
+RUN pip install --timeout 90 --no-cache-dir pip==26.3.1 && pip install --timeout 90 --no-cache-dir -r requirements.txt && useradd --create-home taskflow
 COPY app/ app/
-COPY history_writer/ history_writer/
-COPY worker.py container_start.py ./
+COPY worker.py ./
 COPY static/ static/
 COPY migrations/ migrations/
 COPY tests/ tests/

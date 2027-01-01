@@ -12,6 +12,7 @@ def validate(data, *, partial=False):
     if not isinstance(data, dict) or not data:
         raise Invalid("Ожидается непустой объект JSON")
     extra = set(data) - {"title", "description", "status", "due_date"}
+    # Only client-editable fields may reach the ORM.
     if extra:
         raise Invalid("Неизвестные поля: " + ", ".join(sorted(extra)))
     values = {} if partial else dict(description="", status="new", due_date=None)

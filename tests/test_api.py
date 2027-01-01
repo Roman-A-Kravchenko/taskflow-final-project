@@ -1,3 +1,4 @@
+import os
 import unittest
 from uuid import uuid4
 from sqlalchemy import select
@@ -8,6 +9,9 @@ from app.models import Event, engine
 class TestAPI(unittest.TestCase):
     def setUp(self):
         self.client = create_app().test_client()
+        import base64
+        token = base64.b64encode(("alice:" + os.environ["ALICE_PASSWORD"]).encode()).decode()
+        self.client.environ_base["HTTP_AUTHORIZATION"] = "Basic " + token
 
     def test_crud(self):
         c = self.client
@@ -16,13 +20,14 @@ class TestAPI(unittest.TestCase):
         created = c.post("/api/tasks", json={"title": name, "description": "текст"})
         self.assertEqual(created.status_code, 201)
         url = created.headers["Location"]
-        self.addCleanup(c.delete, url)
+        self.client.environ_base["HTTP_IF_MATCH"] = '"1"'
         self.assertEqual(c.get(url).json["title"], name)
         changed = c.patch(url, json={"status": "done"})
         self.assertEqual(changed.status_code, 200)
         self.assertEqual(changed.json["description"], "текст")
         args = dict(q=name, status="done", page=1, per_page=1)
         self.assertEqual(c.get("/api/tasks", query_string=args).json["total"], 1)
+        self.client.environ_base["HTTP_IF_MATCH"] = '"2"'
         self.assertEqual(c.delete(url).status_code, 204)
         self.assertEqual(c.get(url).status_code, 404)
         self.assertEqual(c.get("/api/tasks", query_string=args).json["items"], [])

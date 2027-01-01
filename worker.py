@@ -1,71 +1,51 @@
-"""Outbox publisher. Only the local emulator also needs a consumer."""
+"""Materialize field changes and acknowledge the batch in one transaction."""
 import json
-import os
+import sys
 import time
 
-from sqlalchemy import select, update
+from sqlalchemy import select, text
 from sqlalchemy.orm import sessionmaker
 
-from app.models import engine, Event, utcnow
-from history_writer.index import client, handler, publish
+from app.models import Event, History, engine, utcnow
 
 
-def send_one(sessions, queue, url):
+def deliver(sessions):
     with sessions.begin() as db:
-        row = db.scalar(select(Event).where(Event.sent_at.is_(None))
-                        .order_by(Event.created_at, Event.id).limit(1)
-                        .with_for_update(skip_locked=True))
-        if row is None:
-            return False
-        publish(queue, url, row)
-        row.sent_at = utcnow()
-    return True
-
-
-def bootstrap_local(sessions, queue):
-    storage = client("s3")
-    bucket = os.environ["HISTORY_BUCKET"]
-    url = queue.create_queue(QueueName="taskflow-events",
-                             Attributes={"VisibilityTimeout": "15"})["QueueUrl"]
-    if bucket not in [b["Name"] for b in storage.list_buckets()["Buckets"]]:
-        with sessions.begin() as db:
-            db.execute(update(Event).values(sent_at=None))
-        storage.create_bucket(Bucket=bucket)
-    return url
-
-
-def consume_local(queue, url):
-    batch = queue.receive_message(QueueUrl=url, MaxNumberOfMessages=10)
-    for record in batch.get("Messages", []):
-        handler({"messages": [{"details": {"message": {"body": record["Body"]}}}]}, None)
-        queue.delete_message(QueueUrl=url, ReceiptHandle=record["ReceiptHandle"])
+        rows = db.scalars(select(Event).where(Event.sent_at.is_(None))
+                          .order_by(Event.created_at, Event.id).limit(50)
+                          .with_for_update(skip_locked=True)).all()
+        for row in rows:
+            before = row.payload.get("before", {})
+            after = row.payload.get("after", {})
+            changes = {k: [before.get(k), after.get(k)]
+                       for k in ("title", "description", "status", "due_date")
+                       if before.get(k) != after.get(k)}
+            db.merge(History(event_id=row.id, changes=changes))
+            row.sent_at = utcnow()
+        db.execute(text("""INSERT INTO heartbeat VALUES (1, clock_timestamp())
+                        ON CONFLICT (id) DO UPDATE SET seen=excluded.seen"""))
+    return len(rows)
 
 
 def main():
     sessions = sessionmaker(engine())
-    local = os.getenv("TASKFLOW_EMULATOR") == "1"
-    queue = client("sqs")
-    url = None if local else os.environ["QUEUE_URL"]
+    if sys.argv[1:] == ["check"]:
+        with sessions() as db:
+            ok = db.scalar(text("SELECT seen > now()-interval '5 seconds' FROM heartbeat WHERE id=1"))
+            sys.exit(0 if ok else 1)
     delay = 1
     while True:
         try:
-            if not local and not url.startswith("https://"):
-                url = queue.get_queue_url(QueueName=os.environ["QUEUE_NAME"])["QueueUrl"]
-            if local and not url:
-                url = bootstrap_local(sessions, queue)
-            sent = send_one(sessions, queue, url)
-            if local:
-                consume_local(queue, url)
+            count = deliver(sessions)
             delay = 1
-            if not sent:
+            if count:
+                print(json.dumps({"processed": count}))
+            else:
                 time.sleep(1)
         except Exception as error:
-            print(json.dumps({"worker_error": type(error).__name__, "retry_seconds": delay}),
-                  flush=True)
-            if local:
-                url = None
+            print(json.dumps({"worker_error": type(error).__name__, "retry_seconds": delay}))
             time.sleep(delay)
-            delay = min(delay * 2, 30)
+            delay = min(delay * 2, 8)
 
 
 if __name__ == "__main__":

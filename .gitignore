@@ -33,3 +33,5 @@ credentials*
 .DS_Store
 .idea/
 .vscode/
+*.dump
+!evidence/**/*.log

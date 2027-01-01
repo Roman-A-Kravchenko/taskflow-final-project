@@ -4,11 +4,8 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - "terraform/**"
       - "docs/**"
       - "*.md"
-      - "scripts/validate_infra.sh"
-      - ".github/workflows/terraform.yml"
   workflow_dispatch:
 
 permissions:
@@ -28,13 +25,15 @@ jobs:
           docker compose up --wait --wait-timeout 120 -d --build
       - name: Run tests against PostgreSQL
         run: docker compose exec -T api python -m unittest discover -s tests -v
-      - name: Exercise local queue and object history
+      - name: Check history
         run: python3 scripts/check_history.py
+      - name: Verify guard sensitivity
+        run: docker compose exec -T api python tests/mutations.py
       - name: Check stack on error
         if: failure()
         run: |
           docker compose ps -a
-          docker compose logs --tail 60 worker api emulator
+          docker compose logs --tail 60 worker api
       - name: Stop temporary stack
         if: always()
         run: docker compose down -v

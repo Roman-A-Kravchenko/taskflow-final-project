@@ -1,54 +1,57 @@
-x-local: &local
-  DATABASE_URL: postgresql+psycopg://taskflow:${POSTGRES_PASSWORD}@db:5432/taskflow
-  TASKFLOW_EMULATOR: "1"
-  HISTORY_BUCKET: taskflow-history-local
-  AWS_ACCESS_KEY_ID: testing
-  AWS_SECRET_ACCESS_KEY: testing
+x-runtime: &runtime
+  logging:
+    driver: json-file
+    options:
+      max-size: "3m"
+      max-file: "2"
+  restart: unless-stopped
+x-url: &url
+  DATABASE_URL: postgresql+psycopg://taskflow:${POSTGRES_PASSWORD:?Run init_env.py}@db:5432/taskflow
 services:
-  emulator:
-    build:
-      context: .
-      target: emulator
-    environment:
-      S3_IGNORE_SUBDOMAIN_BUCKETNAME: "true"
-  worker:
-    build: .
-    environment: *local
-    command: ["python", "worker.py"]
-    restart: unless-stopped
-    depends_on:
-      api:
-        condition: service_healthy
-      emulator:
-        condition: service_started
   db:
+    <<: *runtime
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: taskflow
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python scripts/init_env.py}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: taskflow
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U taskflow -d taskflow"]
-      interval: 3s
+      interval: 2s
       timeout: 3s
       retries: 30
   api:
+    <<: *runtime
     build: .
     environment:
-      <<: *local
-      STATIC_BASE_URL: ${STATIC_BASE_URL:-}
+      <<: *url
+      ALICE_PASSWORD: ${ALICE_PASSWORD:?Run init_env.py}
+      BOB_PASSWORD: ${BOB_PASSWORD:?Run init_env.py}
     depends_on:
       db:
         condition: service_healthy
     command: ["sh", "-ec", "alembic upgrade head && exec gunicorn -w 2 -b 0.0.0.0:8080 wsgi:app"]
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:${TASKFLOW_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4)"]
-      interval: 5s
+      interval: 3s
       timeout: 6s
       retries: 20
+  worker:
+    <<: *runtime
+    build: .
+    environment: *url
+    command: ["python", "worker.py"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "worker.py", "check"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
 volumes:
   pgdata:

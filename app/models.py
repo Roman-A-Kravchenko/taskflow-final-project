@@ -22,6 +22,8 @@ class Base(DeclarativeBase):
 
 class Task(Base):
     __tablename__ = "tasks"
+    owner: Mapped[str]
+    version: Mapped[int] = mapped_column(default=1)
     __table_args__ = (CheckConstraint("status IN ('new','in_progress','done')"),)
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     title: Mapped[str] = mapped_column(String(200))
@@ -32,16 +34,23 @@ class Task(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     def json(self):
-        return dict(id=str(self.id), title=self.title, description=self.description,
+        return dict(version=self.version, id=str(self.id), title=self.title, description=self.description,
                     status=self.status, due_date=self.due_date.isoformat() if self.due_date else None,
                     created_at=self.created_at.isoformat(), updated_at=self.updated_at.isoformat())
 
 
 class Event(Base):
     __tablename__ = "outbox_events"
+    owner: Mapped[str]
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     task_id: Mapped[UUID]
     action: Mapped[str] = mapped_column(String(16))
     payload: Mapped[dict] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class History(Base):
+    __tablename__ = "history"
+    event_id: Mapped[UUID] = mapped_column(primary_key=True)
+    changes: Mapped[dict] = mapped_column(JSONB)
