@@ -3,10 +3,11 @@ import base64
 import json
 import os
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, ProxyHandler
 from urllib.error import HTTPError
 
 env = dict(line.split("=", 1) for line in Path(".env").read_text().splitlines() if "=" in line)
+urlopen = build_opener(ProxyHandler({})).open
 base = "http://127.0.0.1:" + os.getenv("TASKFLOW_PORT", "8080")
 token = base64.b64encode(("alice:" + env["ALICE_PASSWORD"]).encode()).decode()
 

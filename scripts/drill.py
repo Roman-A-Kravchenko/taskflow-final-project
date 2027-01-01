@@ -5,10 +5,9 @@ import subprocess as sp
 import time
 import tempfile
 from pathlib import Path
-from urllib.request import urlopen
 from urllib.error import HTTPError
 
-from client import call, base
+from client import call, base, urlopen
 from load import sql
 
 
@@ -23,8 +22,8 @@ def wait(check, limit=45):
         try:
             if check():
                 return
-        except (OSError, AssertionError):
-            pass
+        except (OSError, AssertionError, json.JSONDecodeError) as error:
+            print("waiting", type(error).__name__)
         time.sleep(.25)
     raise TimeoutError(check)
 
