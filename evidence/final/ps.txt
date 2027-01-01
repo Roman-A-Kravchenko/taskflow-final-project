@@ -1,0 +1,4 @@
+NAME                            IMAGE                         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+tflab179881974524077-api-1      tflab179881974524077-api      "sh -ec 'alembic upg…"   api       10 seconds ago   Up 7 seconds (healthy)    127.0.0.1:18080->8080/tcp
+tflab179881974524077-db-1       postgres:16-alpine            "docker-entrypoint.s…"   db        11 seconds ago   Up 10 seconds (healthy)   5432/tcp
+tflab179881974524077-worker-1   tflab179881974524077-worker   "python worker.py"       worker    10 seconds ago   Up 3 seconds (healthy)    8080/tcp

@@ -1,0 +1,53 @@
+2027-01-01T20:56:55+05:00
+3184b9991457fb4bad9b8693f4be96698e9ef3cf
+python3 scripts/audit_guard.py
+2027-01-01T15:56:55.244121+00:00 before python3 audit.py --files
+.env
+tracked 2 generated values 3 hits []
+  exit= 0
+2027-01-01T15:56:55.308399+00:00 removed python3 audit.py --files
+tracked 2 generated values 3 hits ['sample']
+ Traceback (most recent call last):
+  File "~/taskflow-final-project/.git/dev/scripts/audit.py", line 42, in <module>
+    scan()
+    ~~~~^^
+  File "~/taskflow-final-project/.git/dev/scripts/audit.py", line 24, in scan
+    assert not hits
+           ^^^^^^^^
+AssertionError
+ exit= 1
+2027-01-01T15:56:55.352658+00:00 restored python3 audit.py --files
+.env
+tracked 2 generated values 3 hits []
+  exit= 0
+PASS -> FAIL -> PASS
+exit=0
+python3 scripts/ui_guard.py
+2027-01-01T15:56:55.378274+00:00 before python3 scripts/ui.py
+154.0
+TaskFlow UI test
+390 px: pass
+1280 px: pass
+  exit= 0
+2027-01-01T15:57:03.607192+00:00 removed python3 scripts/ui.py
+154.0
+TaskFlow UI test
+390 px: error create / escaping / date
+1280 px: error create / escaping / date
+ Traceback (most recent call last):
+  File "/tmp/tmp8_hjd23y/scripts/ui.py", line 47, in <module>
+    run()
+    ~~~^^
+  File "/tmp/tmp8_hjd23y/scripts/ui.py", line 36, in run
+    assert result.count("pass") == 2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+ exit= 1
+2027-01-01T15:57:08.899701+00:00 restored python3 scripts/ui.py
+154.0
+TaskFlow UI test
+390 px: pass
+1280 px: pass
+  exit= 0
+PASS -> FAIL -> PASS
+exit=0

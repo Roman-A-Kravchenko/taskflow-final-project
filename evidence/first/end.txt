@@ -1,0 +1,24 @@
+worker-1  | {"processed": 50}
+api-1     | {"time": "2027-01-01T16:08:49.044056+00:00", "request_id": "00869336-6bf8-469e-9526-79e163ac2435", "route": "/api/worker", "method": "GET", "status": 503, "instance": "7a7f75aa4173", "ms": 2.8}
+api-1     | {"time": "2027-01-01T16:08:49.310523+00:00", "request_id": "2d5c83b1-ee56-4cbf-bd7c-c96f395ce44f", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 0.87}
+api-1     | {"time": "2027-01-01T16:08:49.315417+00:00", "request_id": "e0b8f550-18db-4f79-bee3-a66e1c0b960e", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 2.4}
+api-1     | {"time": "2027-01-01T16:08:49.422447+00:00", "request_id": "4274cf00-1acd-44b1-a84b-4db3098779d9", "route": "/health", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.28}
+api-1     | [2027-01-01 16:08:49 +0000] [1] [INFO] Handling signal: term
+api-1     | [2027-01-01 16:08:49 +0000] [9] [INFO] Worker exiting (pid: 9)
+api-1     | [2027-01-01 16:08:49 +0000] [8] [INFO] Worker exiting (pid: 8)
+api-1     | [2027-01-01 16:08:49 +0000] [1] [INFO] Shutting down: Master
+worker-1  | {"processed": 9}
+worker-1  | {"processed": 1}
+worker-1  | {"processed": 50}
+worker-1  | {"processed": 2}
+worker-1  | {"processed": 6}
+worker-1  | {"processed": 50}
+worker-1  | {"processed": 50}
+db-1      | 2027-01-01 16:08:17.068 UTC [404] DETAIL:  Failing row contains (027f2106-0105-42ac-b292-521f933a10e5, {"title": [null, "alpha"], "status": [null, "new"], "description...).
+db-1      | 2027-01-01 16:08:17.068 UTC [404] STATEMENT:  INSERT INTO history (event_id, changes) VALUES ($1::UUID, $2::JSONB)
+db-1      | 2027-01-01 16:08:17.719 UTC [414] ERROR:  new row for relation "history" violates check constraint "forced"
+db-1      | 2027-01-01 16:08:17.719 UTC [414] DETAIL:  Failing row contains (92ff3be0-6a7f-4851-a3c9-08bf11cdfa5e, {"title": [null, "alpha"], "status": [null, "new"], "description...).
+db-1      | 2027-01-01 16:08:17.719 UTC [414] STATEMENT:  INSERT INTO history (event_id, changes) VALUES ($1::UUID, $2::JSONB)
+db-1      | 2027-01-01 16:08:18.368 UTC [418] ERROR:  new row for relation "history" violates check constraint "forced"
+db-1      | 2027-01-01 16:08:18.368 UTC [418] DETAIL:  Failing row contains (b2706c60-f040-42ee-b756-cf7366528bcf, {"title": [null, "alpha"], "status": [null, "new"], "description...).
+db-1      | 2027-01-01 16:08:18.368 UTC [418] STATEMENT:  INSERT INTO history (event_id, changes) VALUES ($1::UUID, $2::JSONB)

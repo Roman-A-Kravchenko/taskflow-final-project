@@ -1,0 +1,58 @@
+2027-01-01T20:47:58+05:00
+python3 -m unittest discover -s tests -p test_domain.py -v
+test_bad_pages (test_domain.TaskValidation.test_bad_pages) ... ok
+test_clear_date (test_domain.TaskValidation.test_clear_date) ... ok
+test_create (test_domain.TaskValidation.test_create) ... ok
+test_date (test_domain.TaskValidation.test_date) ... ok
+test_invalid (test_domain.TaskValidation.test_invalid) ... ok
+test_pages (test_domain.TaskValidation.test_pages) ... ok
+test_partial (test_domain.TaskValidation.test_partial) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+exit=0
+python3 -m unittest discover -s tests -p test_history.py -v
+test_bad_event (test_history.Pipeline.test_bad_event) ... ok
+test_batch (test_history.Pipeline.test_batch) ... ok
+test_failed_write_is_retried (test_history.Pipeline.test_failed_write_is_retried) ... ok
+test_invalid_json (test_history.Pipeline.test_invalid_json) ... ok
+test_path (test_history.Pipeline.test_path) ... ok
+test_roundtrip_duplicate (test_history.Pipeline.test_roundtrip_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+exit=0
+python3 scripts/test_launch.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+exit=0
+python3 -m unittest discover -s monitoring -v
+test_counts_targets_once (test_probe.ProbeTest.test_counts_targets_once) ... ok
+test_down (test_probe.ProbeTest.test_down) ... ok
+test_missing_target_data (test_probe.ProbeTest.test_missing_target_data) ... ok
+test_ok (test_probe.ProbeTest.test_ok) ... ok
+test_partial_write (test_probe.ProbeTest.test_partial_write) ... ok
+test_vm (test_probe.ProbeTest.test_vm) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+{"health_error": "TimeoutError"}
+{"targets_error": "PermissionError"}
+exit=0
+bash -n scripts/deploy.sh
+exit=0
+python3 .git/ui.py
+154.0
+TaskFlow UI test
+390 px: pass
+1280 px: pass
+exit=0

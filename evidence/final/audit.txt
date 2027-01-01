@@ -1,0 +1,94 @@
+tracked 49 generated values 3 hits []
+.env
+[
+  {
+    "name": "alembic",
+    "version": "1.20.1",
+    "url": "https://pypi.org/pypi/alembic/1.20.1/json",
+    "active": []
+  },
+  {
+    "name": "blinker",
+    "version": "1.9.0",
+    "url": "https://pypi.org/pypi/blinker/1.9.0/json",
+    "active": []
+  },
+  {
+    "name": "click",
+    "version": "8.5.1",
+    "url": "https://pypi.org/pypi/click/8.5.1/json",
+    "active": []
+  },
+  {
+    "name": "Flask",
+    "version": "3.1.3",
+    "url": "https://pypi.org/pypi/Flask/3.1.3/json",
+    "active": []
+  },
+  {
+    "name": "gunicorn",
+    "version": "27.0.1",
+    "url": "https://pypi.org/pypi/gunicorn/27.0.1/json",
+    "active": []
+  },
+  {
+    "name": "itsdangerous",
+    "version": "2.2.0",
+    "url": "https://pypi.org/pypi/itsdangerous/2.2.0/json",
+    "active": []
+  },
+  {
+    "name": "Jinja2",
+    "version": "3.1.6",
+    "url": "https://pypi.org/pypi/Jinja2/3.1.6/json",
+    "active": []
+  },
+  {
+    "name": "Mako",
+    "version": "1.4.3",
+    "url": "https://pypi.org/pypi/Mako/1.4.3/json",
+    "active": []
+  },
+  {
+    "name": "MarkupSafe",
+    "version": "3.0.4",
+    "url": "https://pypi.org/pypi/MarkupSafe/3.0.4/json",
+    "active": []
+  },
+  {
+    "name": "pip",
+    "version": "26.3.1",
+    "url": "https://pypi.org/pypi/pip/26.3.1/json",
+    "active": []
+  },
+  {
+    "name": "psycopg",
+    "version": "3.3.11",
+    "url": "https://pypi.org/pypi/psycopg/3.3.11/json",
+    "active": []
+  },
+  {
+    "name": "psycopg-binary",
+    "version": "3.3.11",
+    "url": "https://pypi.org/pypi/psycopg-binary/3.3.11/json",
+    "active": []
+  },
+  {
+    "name": "SQLAlchemy",
+    "version": "2.1.10",
+    "url": "https://pypi.org/pypi/SQLAlchemy/2.1.10/json",
+    "active": []
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "url": "https://pypi.org/pypi/typing_extensions/4.16.0/json",
+    "active": []
+  },
+  {
+    "name": "Werkzeug",
+    "version": "3.1.9",
+    "url": "https://pypi.org/pypi/Werkzeug/3.1.9/json",
+    "active": []
+  }
+]

@@ -1,0 +1,148 @@
+test_crud (test_api.TestAPI.test_crud) ... {"time": "2027-01-01T16:09:19.079263+00:00", "request_id": "0bcb0e81-f824-476d-aaec-8a9148f0254d", "route": "/health", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 12.37}
+{"time": "2027-01-01T16:09:19.083277+00:00", "request_id": "07be90af-3e7d-4aa3-b2e4-75fc18fc4aba", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 3.6}
+{"time": "2027-01-01T16:09:19.085060+00:00", "request_id": "81048ad9-07c1-4079-a59d-d516ba2316a5", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.46}
+{"time": "2027-01-01T16:09:19.087531+00:00", "request_id": "bd4bfa6e-1974-4451-892f-acb97072f029", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "ff1b780ff233", "ms": 2.27}
+{"time": "2027-01-01T16:09:19.092254+00:00", "request_id": "693620aa-a599-48e9-b9b9-e5e586ea1953", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 4.4}
+{"time": "2027-01-01T16:09:19.094318+00:00", "request_id": "336ea79e-b840-4736-a407-88389e1f8b13", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 204, "instance": "ff1b780ff233", "ms": 1.81}
+{"time": "2027-01-01T16:09:19.095211+00:00", "request_id": "5bd2013e-1d80-4e9f-871b-6bd7a227fa23", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 404, "instance": "ff1b780ff233", "ms": 0.67}
+{"time": "2027-01-01T16:09:19.096853+00:00", "request_id": "200a3897-d828-4d2f-8140-1f07e183c31b", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.44}
+ok
+test_invalid (test_api.TestAPI.test_invalid) ... /usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae29c40> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:09:19.107585+00:00", "request_id": "7da889b3-c10e-423b-b8d7-130a18cd520f", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.11}
+{"time": "2027-01-01T16:09:19.107798+00:00", "request_id": "94c15c13-bbde-4183-a251-4efa88db37cf", "route": "/api/tasks", "method": "GET", "status": 422, "instance": "ff1b780ff233", "ms": 0.05}
+{"time": "2027-01-01T16:09:19.108003+00:00", "request_id": "03199fbf-3008-4b80-a1ce-b3374f0f7f99", "route": "/api/tasks", "method": "POST", "status": 400, "instance": "ff1b780ff233", "ms": 0.08}
+ok
+test_bad_pages (test_domain.TaskValidation.test_bad_pages) ... ok
+test_clear_date (test_domain.TaskValidation.test_clear_date) ... ok
+test_create (test_domain.TaskValidation.test_create) ... ok
+test_date (test_domain.TaskValidation.test_date) ... ok
+test_invalid (test_domain.TaskValidation.test_invalid) ... ok
+test_pages (test_domain.TaskValidation.test_pages) ... ok
+test_partial (test_domain.TaskValidation.test_partial) ... ok
+test_age (test_guards.Guards.test_age) ... {"time": "2027-01-01T16:09:19.154729+00:00", "request_id": "c4646b6e-12df-4d47-a5cc-9fb8facc9a2c", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 8.94}
+{"time": "2027-01-01T16:09:19.157726+00:00", "request_id": "0db29d20-518b-4e50-bf8c-1f853b97bdf6", "route": "/api/worker", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 1.08}
+ok
+test_alarm (test_guards.Guards.test_alarm) ... {"time": "2027-01-01T16:09:19.202559+00:00", "request_id": "bbe8199b-02cb-4f5b-a5b2-0885631b71cb", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 7.08}
+{"time": "2027-01-01T16:09:19.204280+00:00", "request_id": "9aab3f57-62a3-43f7-b495-94c038b0a0e6", "route": "/api/worker", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 0.6}
+ok
+test_atomic (test_guards.Guards.test_atomic) ... {"request_id": "d66e6356-f6f5-471a-890f-b608a53ff97c", "exception": "IntegrityError"}
+{"time": "2027-01-01T16:09:19.252900+00:00", "request_id": "d66e6356-f6f5-471a-890f-b608a53ff97c", "route": "/api/tasks", "method": "POST", "status": 503, "instance": "ff1b780ff233", "ms": 7.81}
+{"time": "2027-01-01T16:09:19.255804+00:00", "request_id": "5e268d94-6c67-47cf-968d-22b9f464c091", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.68}
+ok
+test_auth (test_guards.Guards.test_auth) ... {"time": "2027-01-01T16:09:19.304953+00:00", "request_id": "1e2c643e-d13a-4aff-9c54-77f1e6c3f98a", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 9.24}
+{"time": "2027-01-01T16:09:19.305290+00:00", "request_id": "b8a041d9-93b5-4abf-a15c-942683568dbb", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.04}
+{"time": "2027-01-01T16:09:19.305534+00:00", "request_id": "ad73abbe-b6b5-4190-bba3-c809be2e892f", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:19.305715+00:00", "request_id": "e7e02bc6-e968-473d-a2ab-493a2b0113bb", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:19.305880+00:00", "request_id": "a52ab311-b8e3-48c8-a369-e84ad171be60", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:19.306074+00:00", "request_id": "0b56b7ce-7e50-4341-a5aa-6fd81ed6b403", "route": "/api/history", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:19.306213+00:00", "request_id": "16fcedfe-0d5c-4613-8c32-b29a94d87f05", "route": "/api/history", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.02}
+{"time": "2027-01-01T16:09:19.306357+00:00", "request_id": "033cf8b0-fecc-4611-94c9-03274361a593", "route": "/api/worker", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:19.306512+00:00", "request_id": "3e321739-e3b1-4ba4-9fff-a668b400afcf", "route": "/api/worker", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.02}
+{"time": "2027-01-01T16:09:19.306666+00:00", "request_id": "6bd77122-4e25-4574-8c40-e2d4b6d3454d", "route": "/api/tasks", "method": "POST", "status": 401, "instance": "ff1b780ff233", "ms": 0.02}
+ok
+test_detail (test_guards.Guards.test_detail) ... /usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae6f920> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae76ea0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ad058e0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:09:19.372398+00:00", "request_id": "0e6c2484-b171-470b-8973-e4a97dba59b6", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 9.01}
+{"time": "2027-01-01T16:09:19.373928+00:00", "request_id": "ca45ad46-1300-458d-97bc-d1cd3cacd726", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 404, "instance": "ff1b780ff233", "ms": 1.23}
+{"time": "2027-01-01T16:09:19.375215+00:00", "request_id": "850ef1f1-77b8-4062-bd97-57815891e334", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 404, "instance": "ff1b780ff233", "ms": 1.06}
+{"time": "2027-01-01T16:09:19.376099+00:00", "request_id": "7eff5f05-afee-492f-896d-0a9491b082e3", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 404, "instance": "ff1b780ff233", "ms": 0.66}
+{"time": "2027-01-01T16:09:19.376906+00:00", "request_id": "f200b407-4708-4d98-8ceb-2c409be74e7c", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.61}
+ok
+test_input (test_guards.Guards.test_input) ... {"time": "2027-01-01T16:09:19.410984+00:00", "request_id": "6ce55a94-78d5-4617-bcfa-060ea51fa9e3", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.09}
+{"time": "2027-01-01T16:09:19.411233+00:00", "request_id": "04ff288d-583e-4661-9ca9-b6c8e5243a86", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.06}
+{"time": "2027-01-01T16:09:19.411514+00:00", "request_id": "7083882b-1495-4b4c-93a5-c848045a9295", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.06}
+{"time": "2027-01-01T16:09:19.411711+00:00", "request_id": "2981572f-a0ab-48a7-a392-2b0c8166dae1", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.05}
+{"time": "2027-01-01T16:09:19.411973+00:00", "request_id": "460c733b-3e2a-4471-999d-ef6a499cfd61", "route": "/api/tasks", "method": "GET", "status": 422, "instance": "ff1b780ff233", "ms": 0.12}
+{"time": "2027-01-01T16:09:19.420550+00:00", "request_id": "49925346-cbc2-4e5a-b93a-ae5910b531d3", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 8.44}
+ok
+test_journal (test_guards.Guards.test_journal) ... {"time": "2027-01-01T16:09:19.477434+00:00", "request_id": "61d9a3ef-fd2c-4b06-9ca1-286c905c6e85", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 15.43}
+{"time": "2027-01-01T16:09:19.485135+00:00", "request_id": "a54c1116-feb2-4fdf-be12-284b574481e4", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.0}
+{"time": "2027-01-01T16:09:19.486891+00:00", "request_id": "0e23b40e-6867-4beb-b983-33d080f13215", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.55}
+{"time": "2027-01-01T16:09:19.489056+00:00", "request_id": "b8d83ce9-b218-4202-9f0e-738565d4cb4c", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.93}
+{"time": "2027-01-01T16:09:19.490601+00:00", "request_id": "a681e835-c53e-4a9a-9676-cff3d0c08d92", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.34}
+{"time": "2027-01-01T16:09:19.492592+00:00", "request_id": "6f7ddbc4-6d7c-4b3d-9783-cf42520288eb", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 204, "instance": "ff1b780ff233", "ms": 1.79}
+{"time": "2027-01-01T16:09:19.496068+00:00", "request_id": "607efb09-1a27-4df8-bc17-1dcb95093165", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.41}
+{"time": "2027-01-01T16:09:19.497478+00:00", "request_id": "7f83a8b8-9890-4f3e-97e5-13e6c8bdc407", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.22}
+{"time": "2027-01-01T16:09:19.503193+00:00", "request_id": "a3d6cd05-8fd0-4eb1-845e-ab2e8b0f2de6", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 5.53}
+{"time": "2027-01-01T16:09:19.504587+00:00", "request_id": "47ba42b6-1adc-4fa5-9975-76fc01340779", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.13}
+ok
+test_list (test_guards.Guards.test_list) ... {"time": "2027-01-01T16:09:19.559457+00:00", "request_id": "a9625af0-bd9a-4887-a736-75a1a8d39bfc", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 9.43}
+{"time": "2027-01-01T16:09:19.562317+00:00", "request_id": "e10204ad-9450-4c74-9eaa-67c7e936c075", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.61}
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae713d0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae2bef0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae7cfe0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:09:19.565938+00:00", "request_id": "87b8acc2-a521-4e52-9ab9-5fbaadd60b30", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.38}
+ok
+test_operator (test_guards.Guards.test_operator) ... {"time": "2027-01-01T16:09:19.620892+00:00", "request_id": "d46e6615-72a9-45eb-8590-d9248bbd6956", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 10.24}
+{"time": "2027-01-01T16:09:19.621249+00:00", "request_id": "5b456e33-fb47-4908-8beb-96475220805a", "route": "/api/worker", "method": "GET", "status": 403, "instance": "ff1b780ff233", "ms": 0.08}
+ok
+test_pages (test_guards.Guards.test_pages) ... {"time": "2027-01-01T16:09:19.670091+00:00", "request_id": "d11c7560-391c-4ed7-9db8-f9c97b2df36b", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 8.29}
+{"time": "2027-01-01T16:09:19.671765+00:00", "request_id": "ec03f38c-a9e6-48cd-985b-ce13da84c8f1", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 1.4}
+{"time": "2027-01-01T16:09:19.674818+00:00", "request_id": "8cd06810-3da9-4404-9be3-9db094adb777", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.86}
+{"time": "2027-01-01T16:09:19.676396+00:00", "request_id": "59b90a0b-f8fc-4060-be3b-26696fa75cad", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.36}
+{"time": "2027-01-01T16:09:19.678759+00:00", "request_id": "13608c99-6c7a-4bfc-af36-066df27b2a08", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.14}
+{"time": "2027-01-01T16:09:19.679800+00:00", "request_id": "ed95bc1c-d14e-4a9c-aa59-ea5e1f533f86", "route": "/api/statistics", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.84}
+ok
+test_pending (test_guards.Guards.test_pending) ... {"time": "2027-01-01T16:09:19.732558+00:00", "request_id": "dab17b9a-e66b-4274-b93a-91e05ea021b6", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 8.13}
+{"time": "2027-01-01T16:09:19.736036+00:00", "request_id": "bb33e4f3-9828-4608-9651-7314ca303336", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.21}
+ok
+test_race (test_guards.Guards.test_race) ... {"time": "2027-01-01T16:09:19.782071+00:00", "request_id": "e73562e9-fdd3-4f7d-9c69-47750fad8ae9", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.08}
+{"time": "2027-01-01T16:09:19.787014+00:00", "request_id": "42b027e4-5697-4c17-9ffe-188629909110", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "ff1b780ff233", "ms": 3.39}
+{"time": "2027-01-01T16:09:19.790568+00:00", "request_id": "5385f695-9e00-4622-a863-25aceff11b7a", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 412, "instance": "ff1b780ff233", "ms": 5.96}
+race [(200, 'left'), (412, 'right')]
+{"time": "2027-01-01T16:09:19.791887+00:00", "request_id": "91c9fcaf-6abb-4ccb-baf1-051bbad5b829", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.95}
+ok
+test_ready (test_guards.Guards.test_ready) ... {"request_id": "cfa785b6-8c46-43ee-8377-cbc1cefec65c", "exception": "ProgrammingError"}
+{"time": "2027-01-01T16:09:19.848222+00:00", "request_id": "cfa785b6-8c46-43ee-8377-cbc1cefec65c", "route": "/health", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 7.3}
+ok
+test_replay (test_guards.Guards.test_replay) ... /usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae2a6c0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae6f500> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ac16600> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ac33260> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ac17200> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:09:19.909582+00:00", "request_id": "fbe59718-f2bb-4192-86e4-4d861e2c4624", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 13.91}
+{"time": "2027-01-01T16:09:19.918536+00:00", "request_id": "7b0c954c-1966-4643-8074-a45131ecd1b8", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.55}
+deliveries=2, history rows= 1
+{"time": "2027-01-01T16:09:19.923030+00:00", "request_id": "3e8b365f-94ba-425b-ae5f-826f70fec4e8", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.36}
+ok
+test_required (test_guards.Guards.test_required) ... {"time": "2027-01-01T16:09:19.975600+00:00", "request_id": "381a494e-56d5-48ea-b412-c64d0a67385a", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 13.52}
+{"time": "2027-01-01T16:09:19.977457+00:00", "request_id": "1120948b-460b-411d-bf74-28acc10eb9c1", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 428, "instance": "ff1b780ff233", "ms": 1.56}
+ok
+test_retry (test_guards.Guards.test_retry) ... {"time": "2027-01-01T16:09:20.029754+00:00", "request_id": "b070409d-ac6d-456a-bfe5-ca9e82ca863f", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 8.53}
+{"time": "2027-01-01T16:09:20.041598+00:00", "request_id": "4c98a173-cbbd-4eaf-9a84-6e00f169b186", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.12}
+ok
+test_stats (test_guards.Guards.test_stats) ... {"time": "2027-01-01T16:09:20.104556+00:00", "request_id": "e3b11eea-82f7-4057-9608-9391421561bd", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 14.53}
+{"time": "2027-01-01T16:09:20.106786+00:00", "request_id": "a5d2bda0-ba04-412a-ae61-3e05e3695ef0", "route": "/api/statistics", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.89}
+ok
+test_version (test_guards.Guards.test_version) ... {"time": "2027-01-01T16:09:20.164734+00:00", "request_id": "2da3f997-8421-4d1c-9650-acd2a434e7e9", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 9.01}
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ac14dd0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae6eb40> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ae7d130> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0xe85b8ac8ab40> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:09:20.170843+00:00", "request_id": "12dc99e6-8b43-4db5-b474-828e8f56e213", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "ff1b780ff233", "ms": 5.81}
+{"time": "2027-01-01T16:09:20.173517+00:00", "request_id": "9aa86df3-1040-4cdf-9ecd-8fa5603008f0", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 412, "instance": "ff1b780ff233", "ms": 2.4}
+{"time": "2027-01-01T16:09:20.176834+00:00", "request_id": "172bef5c-c46f-4228-bc72-0be0fa04a0d5", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 412, "instance": "ff1b780ff233", "ms": 3.12}
+{"time": "2027-01-01T16:09:20.177982+00:00", "request_id": "9b45658a-98e8-47dd-90fb-60db6da3b2b7", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.95}
+ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.172s
+
+OK

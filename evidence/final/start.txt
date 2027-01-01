@@ -1,0 +1,105 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 995B done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 540B done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.7s
+
+#4 [worker internal] load .dockerignore
+#4 transferring context: 302B done
+#4 DONE 0.0s
+
+#5 [api internal] load build context
+#5 transferring context: 41.94kB done
+#5 DONE 0.0s
+
+#6 [api  1/10] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#6 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#6 DONE 0.0s
+
+#7 [worker  2/10] WORKDIR /srv
+#7 CACHED
+
+#8 [worker  3/10] COPY requirements.txt .
+#8 CACHED
+
+#9 [worker  4/10] RUN pip install --timeout 90 --no-cache-dir pip==26.3.1 && pip install --timeout 90 --no-cache-dir -r requirements.txt && useradd --create-home taskflow
+#9 CACHED
+
+#10 [worker  5/10] COPY app/ app/
+#10 DONE 0.1s
+
+#11 [api  6/10] COPY worker.py ./
+#11 DONE 0.0s
+
+#12 [worker  7/10] COPY static/ static/
+#12 DONE 0.0s
+
+#13 [api  8/10] COPY migrations/ migrations/
+#13 DONE 0.0s
+
+#14 [worker  9/10] COPY tests/ tests/
+#14 DONE 0.0s
+
+#15 [worker 10/10] COPY alembic.ini wsgi.py ./
+#15 DONE 0.0s
+
+#16 [worker] exporting to image
+#16 exporting layers
+#16 exporting layers 0.2s done
+#16 exporting manifest sha256:6f5c8c60afa4569e615c25cd4c337ab6759dde13545e0fc3a413075063277a5b done
+#16 exporting config sha256:529a3041ef22684cf6641876ebfc45a9e1aabc4a168b0fb0d971fa6c984502ca 0.0s done
+#16 exporting attestation manifest sha256:deb79e9310f4142d7b5f81a71c0de8f60cc403b2fae2015f9102b0048dc2b9ff 0.0s done
+#16 exporting manifest list sha256:fc6e991a5ecbd668a7ac13359b2e462dd9955e4e0b683ab0422d33898afe6cc7 0.0s done
+#16 naming to docker.io/library/tflab179881974524077-worker:latest done
+#16 unpacking to docker.io/library/tflab179881974524077-worker:latest
+#16 unpacking to docker.io/library/tflab179881974524077-worker:latest 0.6s done
+#16 DONE 0.8s
+
+#17 [api] exporting to image
+#17 exporting layers 0.2s done
+#17 exporting manifest sha256:a604c332ba9e3683fd57e860c743fe112d9f94acc3a84f9f48abb95c7b6ba402 done
+#17 exporting config sha256:71d877a6adbee635eb9a70edc0e47871be413e922d58fd502f4ee43a05caf112 0.0s done
+#17 exporting attestation manifest sha256:4a4db7885a30f999c4924f29dabb46d40540084d39999c31d44a3d5c6c5461ee 0.0s done
+#17 exporting manifest list sha256:e882a7f852bfce677819505afe9c237363ebb3c0959240dd8935e50129d9a1b0 0.0s done
+#17 naming to docker.io/library/tflab179881974524077-api:latest done
+#17 unpacking to docker.io/library/tflab179881974524077-api:latest 0.6s done
+#17 DONE 0.8s
+
+#18 [worker] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [api] resolving provenance for metadata file
+#19 DONE 0.0s
+ tflab179881974524077-api  Built
+ tflab179881974524077-worker  Built
+ Network tflab179881974524077_default  Creating
+ Network tflab179881974524077_default  Created
+ Volume tflab179881974524077_pgdata  Creating
+ Volume tflab179881974524077_pgdata  Created
+ Container tflab179881974524077-db-1  Creating
+ Container tflab179881974524077-db-1  Created
+ Container tflab179881974524077-api-1  Creating
+ Container tflab179881974524077-api-1  Created
+ Container tflab179881974524077-worker-1  Creating
+ Container tflab179881974524077-worker-1  Created
+ Container tflab179881974524077-db-1  Starting
+ Container tflab179881974524077-db-1  Started
+ Container tflab179881974524077-db-1  Waiting
+ Container tflab179881974524077-db-1  Healthy
+ Container tflab179881974524077-api-1  Starting
+ Container tflab179881974524077-api-1  Started
+ Container tflab179881974524077-api-1  Waiting
+ Container tflab179881974524077-api-1  Healthy
+ Container tflab179881974524077-worker-1  Starting
+ Container tflab179881974524077-worker-1  Started
+ Container tflab179881974524077-db-1  Waiting
+ Container tflab179881974524077-api-1  Waiting
+ Container tflab179881974524077-worker-1  Waiting
+ Container tflab179881974524077-db-1  Healthy
+ Container tflab179881974524077-api-1  Healthy
+ Container tflab179881974524077-worker-1  Healthy

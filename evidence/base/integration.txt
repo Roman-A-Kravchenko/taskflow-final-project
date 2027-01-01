@@ -1,0 +1,61 @@
+2027-01-01T21:06:41+05:00
+curl -fsS http://127.0.0.1:8080/health
+{"status":"ok"}
+exit=0
+docker compose exec -T api python -m unittest discover -s tests -v
+test_crud (test_api.TestAPI.test_crud) ... {"time": "2027-01-01T16:06:42.381027+00:00", "request_id": "6b61fb1d-4f36-4abe-9af3-a7582744b2d9", "route": "/health", "method": "GET", "status": 200, "instance": "e232c5ca6c5e", "ms": 12.94}
+{"time": "2027-01-01T16:06:42.385693+00:00", "request_id": "e1bfe101-df55-43b9-9c32-f5b8da1e2ecd", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "e232c5ca6c5e", "ms": 4.36}
+{"time": "2027-01-01T16:06:42.387753+00:00", "request_id": "c031f0f9-6d83-4902-8692-25e490578353", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "e232c5ca6c5e", "ms": 1.65}
+{"time": "2027-01-01T16:06:42.390735+00:00", "request_id": "4ff33af6-514a-499c-ab0a-129068c4cd20", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "e232c5ca6c5e", "ms": 2.75}
+{"time": "2027-01-01T16:06:42.396050+00:00", "request_id": "2a04c287-1f2a-4b9f-ad5b-06983e423289", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "e232c5ca6c5e", "ms": 4.99}
+{"time": "2027-01-01T16:06:42.398191+00:00", "request_id": "47c70157-4376-4a6e-b966-53e49d811a6c", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 204, "instance": "e232c5ca6c5e", "ms": 1.94}
+{"time": "2027-01-01T16:06:42.399172+00:00", "request_id": "474c9db3-3266-41b9-a907-6aeb76f83464", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 404, "instance": "e232c5ca6c5e", "ms": 0.77}
+{"time": "2027-01-01T16:06:42.400760+00:00", "request_id": "ce4e5ba0-2966-46ef-b75f-7e0b35632595", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "e232c5ca6c5e", "ms": 1.41}
+{"time": "2027-01-01T16:06:42.409194+00:00", "request_id": "a2343fe4-e5e7-4b02-88e6-f3c8527b88de", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 404, "instance": "e232c5ca6c5e", "ms": 0.66}
+ok
+test_invalid (test_api.TestAPI.test_invalid) ... /usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:149: ResourceWarning: <psycopg.Connection object at 0xff0463557350> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+  __warn(
+{"time": "2027-01-01T16:06:42.411678+00:00", "request_id": "47c5ff2f-ca36-4422-899b-4b1c11db618c", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "e232c5ca6c5e", "ms": 0.09}
+{"time": "2027-01-01T16:06:42.411902+00:00", "request_id": "ba4d50e2-84bf-421c-aab9-907254159a4a", "route": "/api/tasks", "method": "GET", "status": 422, "instance": "e232c5ca6c5e", "ms": 0.06}
+{"time": "2027-01-01T16:06:42.412152+00:00", "request_id": "b707676b-b7ad-4998-91f4-40b5fc92dcb5", "route": "/api/tasks", "method": "POST", "status": 400, "instance": "e232c5ca6c5e", "ms": 0.08}
+ok
+test_bad_pages (test_domain.TaskValidation.test_bad_pages) ... ok
+test_clear_date (test_domain.TaskValidation.test_clear_date) ... ok
+test_create (test_domain.TaskValidation.test_create) ... ok
+test_date (test_domain.TaskValidation.test_date) ... ok
+test_invalid (test_domain.TaskValidation.test_invalid) ... ok
+test_pages (test_domain.TaskValidation.test_pages) ... ok
+test_partial (test_domain.TaskValidation.test_partial) ... ok
+test_bad_event (test_history.Pipeline.test_bad_event) ... ok
+test_batch (test_history.Pipeline.test_batch) ... ok
+test_failed_write_is_retried (test_history.Pipeline.test_failed_write_is_retried) ... ok
+test_invalid_json (test_history.Pipeline.test_invalid_json) ... ok
+test_path (test_history.Pipeline.test_path) ... ok
+test_roundtrip_duplicate (test_history.Pipeline.test_roundtrip_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.115s
+
+OK
+exit=0
+python3 scripts/check_history.py
+PASS 677fe2c6-47cb-444b-8017-c22a87af2081 created, updated, deleted
+exit=0
+curl -is http://127.0.0.1:8080/api/history
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Fri, 01 Jan 2027 16:06:44 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 3513
+X-Request-ID: d3f9d70a-9f27-45aa-ba05-0828064f831d
+
+{"items":[{"action":"deleted","created_at":"2027-01-01T16:06:42.529862+00:00","event_id":"582e397a-da9a-4644-aaf2-a0b1c89b70e7","payload":{"before":{"created_at":"2027-01-01T16:06:42.509718+00:00","description":"","due_date":null,"id":"677fe2c6-47cb-444b-8017-c22a87af2081","status":"done","title":"History test 98be069636b144d3bc05d2ac72b0128b","updated_at":"2027-01-01T16:06:42.521674+00:00"}},"task_id":"677fe2c6-47cb-444b-8017-c22a87af2081","version":1},{"action":"updated","created_at":"2027-01-01T16:06:42.521821+00:00","event_id":"b67b1ebe-b25f-4819-bd4a-015a990a5725","payload":{"after":{"created_at":"2027-01-01T16:06:42.509718+00:00","description":"","due_date":null,"id":"677fe2c6-47cb-444b-8017-c22a87af2081","status":"done","title":"History test 98be069636b144d3bc05d2ac72b0128b","updated_at":"2027-01-01T16:06:42.521674+00:00"},"before":{"created_at":"2027-01-01T16:06:42.509718+00:00","description":"","due_date":null,"id":"677fe2c6-47cb-444b-8017-c22a87af2081","status":"new","title":"History test 98be069636b144d3bc05d2ac72b0128b","updated_at":"2027-01-01T16:06:42.509721+00:00"}},"task_id":"677fe2c6-47cb-444b-8017-c22a87af2081","version":1},{"action":"created","created_at":"2027-01-01T16:06:42.511195+00:00","event_id":"e58dfedc-209b-4b86-8aa2-e6878c36bc3f","payload":{"after":{"created_at":"2027-01-01T16:06:42.509718+00:00","description":"","due_date":null,"id":"677fe2c6-47cb-444b-8017-c22a87af2081","status":"new","title":"History test 98be069636b144d3bc05d2ac72b0128b","updated_at":"2027-01-01T16:06:42.509721+00:00"}},"task_id":"677fe2c6-47cb-444b-8017-c22a87af2081","version":1},{"action":"deleted","created_at":"2027-01-01T16:06:42.397067+00:00","event_id":"d77ba58c-3e17-4d24-aae4-c005024c5500","payload":{"before":{"created_at":"2027-01-01T16:06:42.382225+00:00","description":"\u0442\u0435\u043a\u0441\u0442","due_date":null,"id":"1311c2fe-b7c7-4aaa-86f0-c510c7fc63c9","status":"done","title":"\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 2bdede1353d74949bd8c5946346c4329","updated_at":"2027-01-01T16:06:42.389068+00:00"}},"task_id":"1311c2fe-b7c7-4aaa-86f0-c510c7fc63c9","version":1},{"action":"updated","created_at":"2027-01-01T16:06:42.389195+00:00","event_id":"b84eb0b0-647b-4247-9fa8-564262799073","payload":{"after":{"created_at":"2027-01-01T16:06:42.382225+00:00","description":"\u0442\u0435\u043a\u0441\u0442","due_date":null,"id":"1311c2fe-b7c7-4aaa-86f0-c510c7fc63c9","status":"done","title":"\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 2bdede1353d74949bd8c5946346c4329","updated_at":"2027-01-01T16:06:42.389068+00:00"},"before":{"created_at":"2027-01-01T16:06:42.382225+00:00","description":"\u0442\u0435\u043a\u0441\u0442","due_date":null,"id":"1311c2fe-b7c7-4aaa-86f0-c510c7fc63c9","status":"new","title":"\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 2bdede1353d74949bd8c5946346c4329","updated_at":"2027-01-01T16:06:42.382227+00:00"}},"task_id":"1311c2fe-b7c7-4aaa-86f0-c510c7fc63c9","version":1},{"action":"created","created_at":"2027-01-01T16:06:42.383660+00:00","event_id":"05d57e39-bc03-4ef0-960d-0822b01a2d83","payload":{"after":{"created_at":"2027-01-01T16:06:42.382225+00:00","description":"\u0442\u0435\u043a\u0441\u0442","due_date":null,"id":"1311c2fe-b7c7-4aaa-86f0-c510c7fc63c9","status":"new","title":"\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 2bdede1353d74949bd8c5946346c4329","updated_at":"2027-01-01T16:06:42.382227+00:00"}},"task_id":"1311c2fe-b7c7-4aaa-86f0-c510c7fc63c9","version":1}],"page":1,"pending":0,"per_page":10,"total":6}
+exit=0
+docker compose ps
+NAME                                IMAGE                             COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+taskflow-final-project-api-1        taskflow-final-project-api        "sh -ec 'alembic upg…"   api        14 seconds ago   Up 10 seconds (healthy)   127.0.0.1:8080->8080/tcp
+taskflow-final-project-db-1         postgres:16-alpine                "docker-entrypoint.s…"   db         15 seconds ago   Up 14 seconds (healthy)   5432/tcp
+taskflow-final-project-emulator-1   taskflow-final-project-emulator   "moto_server -H 0.0.…"   emulator   15 seconds ago   Up 14 seconds             
+taskflow-final-project-worker-1     taskflow-final-project-worker     "python worker.py"       worker     14 seconds ago   Up 5 seconds              8080/tcp
+exit=0

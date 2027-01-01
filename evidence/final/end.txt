@@ -1,0 +1,24 @@
+api-1  | {"time": "2027-01-01T16:10:28.142556+00:00", "request_id": "debab832-ddd2-4cdd-9d1f-b2dc72e31538", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 8.02}
+api-1  | {"time": "2027-01-01T16:10:28.408977+00:00", "request_id": "1fb0ceca-26d1-493a-b4df-b6ab7cd0e291", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 13.05}
+api-1  | {"time": "2027-01-01T16:10:28.411273+00:00", "request_id": "8a291e31-dad1-40c7-b838-aafd11743026", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.07}
+api-1  | {"time": "2027-01-01T16:10:28.414344+00:00", "request_id": "3d5508a5-d8bb-4704-b68b-ab37f5e218e5", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.06}
+api-1  | {"time": "2027-01-01T16:10:28.484827+00:00", "request_id": "d8ce9109-2751-4d1f-b4a7-3d29a362d1c3", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.89}
+api-1  | {"time": "2027-01-01T16:10:28.783710+00:00", "request_id": "8c22dac6-b668-42c0-84a6-775904901572", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 18.77}
+api-1  | {"time": "2027-01-01T16:10:29.267031+00:00", "request_id": "1acc8db5-beae-4de1-b523-7983bfe4b00c", "route": "/health", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.33}
+api-1  | {"time": "2027-01-01T16:10:32.441278+00:00", "request_id": "535455bf-dd84-413a-a3cb-13ca70f1a472", "route": "/health", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.82}
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+db-1   | 2027-01-01 16:10:28.155 UTC [1] LOG:  starting PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1   | 2027-01-01 16:10:28.155 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2027-01-01 16:10:28.155 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1      | 2027-01-01 16:10:28.156 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+worker-1  | {"processed": 50}
+db-1      | 2027-01-01 16:10:28.158 UTC [27] LOG:  database system was shut down at 2027-01-01 16:10:27 UTC
+worker-1  | {"processed": 9}
+db-1      | 2027-01-01 16:10:28.162 UTC [1] LOG:  database system is ready to accept connections
+worker-1  | {"processed": 1}
+worker-1  | {"processed": 47}
+worker-1  | {"processed": 1}
+worker-1  | {"processed": 50}
+worker-1  | {"processed": 50}
+worker-1  | {"worker_error": "OperationalError", "retry_seconds": 1}

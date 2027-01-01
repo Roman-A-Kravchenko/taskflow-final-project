@@ -1,0 +1,173 @@
+before {'healthy': True, 'lag_s': 0.185681, 'oldest_s': 0.0, 'pending': 0}
+docker compose stop -t 2 worker
+ Container tflab179881961620193-worker-1  Stopping
+ Container tflab179881961620193-worker-1  Stopped
+alarm_s 4.586379231999899 {'healthy': False, 'lag_s': 5.162362, 'oldest_s': 4.583572, 'pending': 100}
+docker compose start worker
+ Container tflab179881961620193-db-1  Waiting
+ Container tflab179881961620193-db-1  Healthy
+ Container tflab179881961620193-api-1  Waiting
+ Container tflab179881961620193-api-1  Healthy
+ Container tflab179881961620193-worker-1  Starting
+ Container tflab179881961620193-worker-1  Started
+drain_s 1.8118652489999931 events/s 55.19174235235877 {'healthy': True, 'lag_s': 0.03434, 'oldest_s': 0.0, 'pending': 0}
+SELECT task_id, id, event_id FROM outbox_events LEFT JOIN history ON event_id=id
+               WHERE task_id IN ('04576b6f-8afd-4cd3-a87d-d5504267fed2','06af0f03-0691-4df2-a3f9-670323b6f52d','08bee15c-a5f7-48ba-9ee9-e8efd7deec23','0b19a751-c100-402e-ad22-d227e8321578','0c897dfa-c8f3-4a94-a69f-a232d896ad9e','0cdb77bd-ec0e-47fa-8264-09d08747deac','0d541552-19ad-4750-af27-350e47f96749','0e857e52-8904-48f8-9003-906b6199a3fd','1216ad44-c1c5-475f-8dd5-a04cc9eaefd1','12ecb616-da24-41ea-ab97-7518538e5fa6','19a69e37-0908-43f4-a95a-3acc2770264a','2104bd96-f39c-48c8-88d2-2e3639d890e6','219fa4a5-cbc7-42db-8183-d32976d046e6','21be8640-1db0-4084-9bf3-48552c2830dc','243c4d7f-ec3d-4783-beb1-687a1edd0cb6','244bede7-b744-4b77-a594-fc0973b9ca77','252ea8c0-957d-4b10-a49e-7fc3a09de723','2537fb2c-cb81-4526-8a57-5296fe9a56f2','2af698d6-0b4a-4636-8055-7d84e7cb0007','2d7430f9-b0e2-4b4c-90cf-aad5839d62f6','2fbcd82e-9c1c-4dda-8e15-52c199a25081','34bba858-20b3-4684-ad3e-c10d6e1e8902','372845c2-4850-475f-971a-934914c41d8d','37449642-c9fe-4df6-b674-e3adb2e5978b','399bf146-7a93-4f3d-a3fa-0c80bb040c03','3a4675f3-20a2-4afe-9635-bee19debae79','3b2aeac5-1ebe-41c0-8a08-1e21083825e2','3bc99fc1-4548-4f1d-a423-ffc134c61793','3ce8fd81-93bd-4f3f-9ff9-7fc8a8224ad8','3d3559c6-0167-439d-839d-ce3de41a6f77','3d597917-ce33-443a-849e-acf476cab577','3f9285e1-c608-439e-8372-93147a669499','40dd9849-590b-49d3-ada1-c61f8b42b188','48ff64c9-c6f3-42cb-b541-e4c14f1b9b04','4f8f747f-13ce-4ca3-8249-46f6f92b96d0','51510ff6-a532-4fab-a018-67c5138f46df','527eec38-a085-44bc-898b-222b32b24e88','540aa47a-ce81-437e-a74e-449e10eb1317','56baf4f2-ce03-4f31-93bc-bccd0a121ed4','58c5c4ef-4528-4763-8f73-7b70c78f8f64','58e32945-23b6-42f1-8911-fec4ae26c6f3','59b84d73-ff97-494d-922a-59484dc93e50','5b12470e-ed50-4a62-a041-7ca00fa589d0','5b367dd6-9e2d-49c1-9610-468b09ffa873','5c9bf894-0b14-497c-9240-61d3f8adfecf','5f2a8b1f-0830-468a-bc9b-b9e81cf54a02','6291ba91-fcbb-47c9-9873-ab342f55185b','6529271f-fdd4-411b-89e6-166d81c4da2e','6973a473-ddaa-43f8-9621-a485998984ed','6a8895e1-d962-4b74-a2d1-02b82ed1976a','6ab088b1-56c1-43a4-8749-588c363684c6','74f1de3c-4c5d-4c37-8ec5-4199a4edb44b','76081cbc-8b37-481f-9e5e-b5f30772b308','7f88fd80-d676-4ccf-9a83-0fe2e0afb832','82540909-5d52-4451-b123-e75626db52d6','8f4a1f29-d824-42f7-ae90-7fcbde481968','9081c0a8-8cfc-4fa0-9769-d9ae35367d1e','92fc56a8-0f6d-45fe-b442-8beefa00ec47','9346c8fd-5792-45e8-b3c7-2ea8ca45c985','95d52b72-c234-4b1b-80ed-c86718950840','9b54bc19-d3d3-48d9-abb3-35a6ca03adf1','9b72765f-2f6e-443a-b263-caaefa4a0915','9f4586a5-8e2c-4ec1-a01d-87389e902fa8','a95f028f-435b-4d15-a3f9-4f40e8d8f8bd','aa10f897-0763-4721-84eb-2380743bc362','abb8b6e5-faf8-4ff3-ace8-7d04758b909f','ae717f3d-6653-43f4-86b7-27db1858da6a','b135f62c-05f9-4dc6-a7dc-8aadb6d760a9','b5b17193-8f2e-4fe8-9906-17e7a0b917ff','bd4325ef-bab7-474b-b7f7-d20056286ee9','bfb9de7f-5ace-4306-8354-42470e228202','c080c6ab-79f3-464a-84da-5bc4e8eb4560','c23b7fae-736f-4239-87ca-92676c40243b','c52450ad-139d-4228-8faf-3cbd3653318b','c679ccbb-4de2-45dc-a28b-cbd599f7fdd0','c6fbc714-fcf5-42b0-a78e-1ed7606fe175','c8aa73a8-2771-42de-8b53-61b36e3ded9e','cba83e07-347d-4577-ba2f-e67be6969eb1','d1cdba95-eb70-4ff1-a6c5-5cee258f8192','d25da959-7011-4a9c-8097-fa5abe73072f','d37bc74a-e036-4795-b5d7-37b257cbe85a','d757ba9a-b02e-48e0-a5e5-70a03a096c45','d9f78ef5-546c-464e-a407-6a26057b1882','e078ba7b-c793-45ea-9fb2-dc112a30ecd9','e1e0503b-359c-4443-bd60-13fdd9128177','e3a932ba-ec0a-4ff5-9050-ccf80ef0e93b','e3cda11f-0f00-47a3-b2c8-433eea4d564a','e5fd4399-eac8-4f90-a0ba-7095803ea5a7','e6690a2d-b0a0-41a6-8173-4e18db603e1b','e8d6e82d-4a75-4343-8b55-131434570520','eabf6c35-be6e-443c-853a-79e6fe751a17','eee1d587-81a6-4292-8188-16989dca06dc','eeed58d7-ede5-4af2-ac54-43a34de312e2','f34424fa-27bd-4227-8c3d-82bdfa69592e','f35370bf-6e16-4d7d-9a35-1b341eb2c73d','f3fe495d-0ac2-4f5d-ade0-055c9ffc4e5f','f524def4-a4f2-4179-ae1d-6cf291989836','f8df8d46-ee59-42b4-a54d-e8163706192e','f94a8314-dac1-4fd3-a181-24a63077e0ef','fd47def6-d049-4242-979f-fad5ddd17139') ORDER BY task_id
+04576b6f-8afd-4cd3-a87d-d5504267fed2|ea31bfb4-0ab9-48d3-b4fd-8694b1467492|ea31bfb4-0ab9-48d3-b4fd-8694b1467492
+06af0f03-0691-4df2-a3f9-670323b6f52d|8a80c51d-0a24-469a-867b-9ed12f747a44|8a80c51d-0a24-469a-867b-9ed12f747a44
+08bee15c-a5f7-48ba-9ee9-e8efd7deec23|457ac16f-72a7-4153-bff3-9c13b23f35c4|457ac16f-72a7-4153-bff3-9c13b23f35c4
+0b19a751-c100-402e-ad22-d227e8321578|2bd0ea96-9433-4f25-9df2-0433d2d0fba5|2bd0ea96-9433-4f25-9df2-0433d2d0fba5
+0c897dfa-c8f3-4a94-a69f-a232d896ad9e|8c6c65c4-3ab6-43db-b04b-09e4103e9250|8c6c65c4-3ab6-43db-b04b-09e4103e9250
+0cdb77bd-ec0e-47fa-8264-09d08747deac|16a97c13-e07e-433a-9d73-7dd62e0a64d6|16a97c13-e07e-433a-9d73-7dd62e0a64d6
+0d541552-19ad-4750-af27-350e47f96749|4eaadd05-fcef-41ef-989b-d5b3622925f6|4eaadd05-fcef-41ef-989b-d5b3622925f6
+0e857e52-8904-48f8-9003-906b6199a3fd|d55816de-f6f4-4d6a-afcf-2a160f14a750|d55816de-f6f4-4d6a-afcf-2a160f14a750
+1216ad44-c1c5-475f-8dd5-a04cc9eaefd1|f2fdf2ce-c6c6-4b32-b9ba-b58d9ffd0bf8|f2fdf2ce-c6c6-4b32-b9ba-b58d9ffd0bf8
+12ecb616-da24-41ea-ab97-7518538e5fa6|f72bb7e6-71d2-4534-b517-0818cc69466b|f72bb7e6-71d2-4534-b517-0818cc69466b
+19a69e37-0908-43f4-a95a-3acc2770264a|9122a6e0-3a09-4c74-bf6f-1db0615c7616|9122a6e0-3a09-4c74-bf6f-1db0615c7616
+2104bd96-f39c-48c8-88d2-2e3639d890e6|bad401f0-1681-4a5b-ab46-4b388693fbe7|bad401f0-1681-4a5b-ab46-4b388693fbe7
+219fa4a5-cbc7-42db-8183-d32976d046e6|efc5f839-f22b-4d9b-a671-fb78d133b2a8|efc5f839-f22b-4d9b-a671-fb78d133b2a8
+21be8640-1db0-4084-9bf3-48552c2830dc|d7f0c176-f562-4854-93a0-1869f2a78351|d7f0c176-f562-4854-93a0-1869f2a78351
+243c4d7f-ec3d-4783-beb1-687a1edd0cb6|5061325f-a698-43c5-b204-395fad48a129|5061325f-a698-43c5-b204-395fad48a129
+244bede7-b744-4b77-a594-fc0973b9ca77|0d056aa4-3bac-46f5-b424-6493199948c4|0d056aa4-3bac-46f5-b424-6493199948c4
+252ea8c0-957d-4b10-a49e-7fc3a09de723|f7f64d1b-d12e-4128-bd4f-3e1d0ed4353a|f7f64d1b-d12e-4128-bd4f-3e1d0ed4353a
+2537fb2c-cb81-4526-8a57-5296fe9a56f2|29550130-fe46-40c6-b5e8-5022fea9f7b3|29550130-fe46-40c6-b5e8-5022fea9f7b3
+2af698d6-0b4a-4636-8055-7d84e7cb0007|c95e6f9e-0a4e-41d9-9aa5-9a2f02b48087|c95e6f9e-0a4e-41d9-9aa5-9a2f02b48087
+2d7430f9-b0e2-4b4c-90cf-aad5839d62f6|c73a599e-36de-45aa-ba32-e2af97e6c856|c73a599e-36de-45aa-ba32-e2af97e6c856
+2fbcd82e-9c1c-4dda-8e15-52c199a25081|62f4e478-0118-4484-b569-636eac5e2eff|62f4e478-0118-4484-b569-636eac5e2eff
+34bba858-20b3-4684-ad3e-c10d6e1e8902|d96b2aab-ca0c-4058-a5fd-52990d9ed967|d96b2aab-ca0c-4058-a5fd-52990d9ed967
+372845c2-4850-475f-971a-934914c41d8d|17325283-b131-4635-b60a-588d9f42f4e9|17325283-b131-4635-b60a-588d9f42f4e9
+37449642-c9fe-4df6-b674-e3adb2e5978b|f04a203b-60ca-44d9-882b-d840e92980c8|f04a203b-60ca-44d9-882b-d840e92980c8
+399bf146-7a93-4f3d-a3fa-0c80bb040c03|f21229c2-4c8f-4af0-851a-36b3871c6cfd|f21229c2-4c8f-4af0-851a-36b3871c6cfd
+3a4675f3-20a2-4afe-9635-bee19debae79|6cb2febe-6cad-4078-b4b3-4bb78c55c2eb|6cb2febe-6cad-4078-b4b3-4bb78c55c2eb
+3b2aeac5-1ebe-41c0-8a08-1e21083825e2|d70cd310-0e56-42dd-a163-b1eace464028|d70cd310-0e56-42dd-a163-b1eace464028
+3bc99fc1-4548-4f1d-a423-ffc134c61793|a2740a24-8fd5-479b-bf8c-f31c4a990593|a2740a24-8fd5-479b-bf8c-f31c4a990593
+3ce8fd81-93bd-4f3f-9ff9-7fc8a8224ad8|e8c13b4f-a2ad-4a01-9fd7-eaf0b210af84|e8c13b4f-a2ad-4a01-9fd7-eaf0b210af84
+3d3559c6-0167-439d-839d-ce3de41a6f77|d4141aef-297c-49ec-8e13-17202acdfe54|d4141aef-297c-49ec-8e13-17202acdfe54
+3d597917-ce33-443a-849e-acf476cab577|85af8b3f-36d2-4593-b857-3b66fc5c0d2d|85af8b3f-36d2-4593-b857-3b66fc5c0d2d
+3f9285e1-c608-439e-8372-93147a669499|f77e6ce7-3fee-4700-b1c1-b29da71ed7ed|f77e6ce7-3fee-4700-b1c1-b29da71ed7ed
+40dd9849-590b-49d3-ada1-c61f8b42b188|b9059711-cc54-4404-9495-8918ae384119|b9059711-cc54-4404-9495-8918ae384119
+48ff64c9-c6f3-42cb-b541-e4c14f1b9b04|afddc7ec-3a94-4440-920c-eaf22c8978c6|afddc7ec-3a94-4440-920c-eaf22c8978c6
+4f8f747f-13ce-4ca3-8249-46f6f92b96d0|5e89995e-1133-4261-9c0c-3103c129f463|5e89995e-1133-4261-9c0c-3103c129f463
+51510ff6-a532-4fab-a018-67c5138f46df|18cd1aa2-5a49-49fc-bfa4-af9059e53869|18cd1aa2-5a49-49fc-bfa4-af9059e53869
+527eec38-a085-44bc-898b-222b32b24e88|cda147c2-9c83-4e17-bc6d-80a40303a15f|cda147c2-9c83-4e17-bc6d-80a40303a15f
+540aa47a-ce81-437e-a74e-449e10eb1317|f4f1fae2-bf2c-4f0a-897b-aa976b6f96f7|f4f1fae2-bf2c-4f0a-897b-aa976b6f96f7
+56baf4f2-ce03-4f31-93bc-bccd0a121ed4|38aba767-e340-4f8a-93e5-c55e3140dab2|38aba767-e340-4f8a-93e5-c55e3140dab2
+58c5c4ef-4528-4763-8f73-7b70c78f8f64|ea034b9a-594d-42b5-8f2d-a4594e97ecc2|ea034b9a-594d-42b5-8f2d-a4594e97ecc2
+58e32945-23b6-42f1-8911-fec4ae26c6f3|1b32d0e6-1347-4485-ae53-f073251210ad|1b32d0e6-1347-4485-ae53-f073251210ad
+59b84d73-ff97-494d-922a-59484dc93e50|a9fb9410-8449-43f3-8fcd-a5e0ae70c77b|a9fb9410-8449-43f3-8fcd-a5e0ae70c77b
+5b12470e-ed50-4a62-a041-7ca00fa589d0|5ded1718-14ef-4051-a18e-3d5b1568d12d|5ded1718-14ef-4051-a18e-3d5b1568d12d
+5b367dd6-9e2d-49c1-9610-468b09ffa873|6437ef8e-7b07-4c57-b540-27c7d478d0a6|6437ef8e-7b07-4c57-b540-27c7d478d0a6
+5c9bf894-0b14-497c-9240-61d3f8adfecf|51441c94-92e0-411e-827f-4327de813635|51441c94-92e0-411e-827f-4327de813635
+5f2a8b1f-0830-468a-bc9b-b9e81cf54a02|39f3b61d-61f2-457e-9d45-f9fcd1ff0288|39f3b61d-61f2-457e-9d45-f9fcd1ff0288
+6291ba91-fcbb-47c9-9873-ab342f55185b|e826a889-8103-4f3f-8520-7df6f5f40da3|e826a889-8103-4f3f-8520-7df6f5f40da3
+6529271f-fdd4-411b-89e6-166d81c4da2e|395e5ece-7371-436f-8df6-68edbe36a651|395e5ece-7371-436f-8df6-68edbe36a651
+6973a473-ddaa-43f8-9621-a485998984ed|617831a4-2503-47e4-b8bf-a7bbec03c821|617831a4-2503-47e4-b8bf-a7bbec03c821
+6a8895e1-d962-4b74-a2d1-02b82ed1976a|6c5b9819-aa4c-44a9-bf16-23f20b26e00f|6c5b9819-aa4c-44a9-bf16-23f20b26e00f
+6ab088b1-56c1-43a4-8749-588c363684c6|df709fb4-b0d3-4aa3-9238-8b863c4f9309|df709fb4-b0d3-4aa3-9238-8b863c4f9309
+74f1de3c-4c5d-4c37-8ec5-4199a4edb44b|332ef8d2-0f7b-4bdf-a525-4c80b55e5aff|332ef8d2-0f7b-4bdf-a525-4c80b55e5aff
+76081cbc-8b37-481f-9e5e-b5f30772b308|e0dd06ef-7c88-4e73-bae4-6d3c68b825f9|e0dd06ef-7c88-4e73-bae4-6d3c68b825f9
+7f88fd80-d676-4ccf-9a83-0fe2e0afb832|03b04087-fc92-495e-9148-28e7b5c71adc|03b04087-fc92-495e-9148-28e7b5c71adc
+82540909-5d52-4451-b123-e75626db52d6|6650765d-fe7b-4ba5-b26d-75cbfb65b08b|6650765d-fe7b-4ba5-b26d-75cbfb65b08b
+8f4a1f29-d824-42f7-ae90-7fcbde481968|e30a9057-55bd-42c3-ac14-7e45565ce71c|e30a9057-55bd-42c3-ac14-7e45565ce71c
+9081c0a8-8cfc-4fa0-9769-d9ae35367d1e|dc4390ec-cfc9-4922-9da3-b73e2f8ac923|dc4390ec-cfc9-4922-9da3-b73e2f8ac923
+92fc56a8-0f6d-45fe-b442-8beefa00ec47|167624da-d8aa-4fee-8579-348f12de0158|167624da-d8aa-4fee-8579-348f12de0158
+9346c8fd-5792-45e8-b3c7-2ea8ca45c985|6966b7c1-a9de-4236-a475-6be142fbace6|6966b7c1-a9de-4236-a475-6be142fbace6
+95d52b72-c234-4b1b-80ed-c86718950840|9b4c25ae-b336-4677-a1d7-15c2fe5e28f9|9b4c25ae-b336-4677-a1d7-15c2fe5e28f9
+9b54bc19-d3d3-48d9-abb3-35a6ca03adf1|696949b2-9ff3-429b-a3a8-0367da840877|696949b2-9ff3-429b-a3a8-0367da840877
+9b72765f-2f6e-443a-b263-caaefa4a0915|1591f7f7-6fcf-4bec-bd6d-c2ae45a402a4|1591f7f7-6fcf-4bec-bd6d-c2ae45a402a4
+9f4586a5-8e2c-4ec1-a01d-87389e902fa8|582c2534-f51c-494d-a4ed-a30b71b3fd9b|582c2534-f51c-494d-a4ed-a30b71b3fd9b
+a95f028f-435b-4d15-a3f9-4f40e8d8f8bd|3d4b1930-8d9e-4e23-bd11-4826fad150d4|3d4b1930-8d9e-4e23-bd11-4826fad150d4
+aa10f897-0763-4721-84eb-2380743bc362|88607969-5d76-445a-826f-7b47a765ccfe|88607969-5d76-445a-826f-7b47a765ccfe
+abb8b6e5-faf8-4ff3-ace8-7d04758b909f|15c1dbd2-d710-40ba-bfd0-e0a01d6404d6|15c1dbd2-d710-40ba-bfd0-e0a01d6404d6
+ae717f3d-6653-43f4-86b7-27db1858da6a|0f8ae296-20ae-4382-9f96-ef9d2277dccd|0f8ae296-20ae-4382-9f96-ef9d2277dccd
+b135f62c-05f9-4dc6-a7dc-8aadb6d760a9|dd258106-be7b-4f6c-a7d0-659d60896fcd|dd258106-be7b-4f6c-a7d0-659d60896fcd
+b5b17193-8f2e-4fe8-9906-17e7a0b917ff|57f7eb7c-485e-4f70-9328-048fe3bba698|57f7eb7c-485e-4f70-9328-048fe3bba698
+bd4325ef-bab7-474b-b7f7-d20056286ee9|a9407f3d-f721-457f-ae76-82f87cd70c32|a9407f3d-f721-457f-ae76-82f87cd70c32
+bfb9de7f-5ace-4306-8354-42470e228202|42daaa9c-e7d3-45c7-a29a-3edfb91f15f4|42daaa9c-e7d3-45c7-a29a-3edfb91f15f4
+c080c6ab-79f3-464a-84da-5bc4e8eb4560|e2c9ae8a-cea1-4c4d-a75f-03e71f8b75fa|e2c9ae8a-cea1-4c4d-a75f-03e71f8b75fa
+c23b7fae-736f-4239-87ca-92676c40243b|c8d6568f-f220-4afc-a0c2-d014a18350dc|c8d6568f-f220-4afc-a0c2-d014a18350dc
+c52450ad-139d-4228-8faf-3cbd3653318b|f2b7de88-a55c-4736-8c0d-46d32d08eaad|f2b7de88-a55c-4736-8c0d-46d32d08eaad
+c679ccbb-4de2-45dc-a28b-cbd599f7fdd0|1560f50c-2daf-4c3c-b1ca-558cdaea3ed1|1560f50c-2daf-4c3c-b1ca-558cdaea3ed1
+c6fbc714-fcf5-42b0-a78e-1ed7606fe175|b965eebe-975c-4891-845f-253a76d41f61|b965eebe-975c-4891-845f-253a76d41f61
+c8aa73a8-2771-42de-8b53-61b36e3ded9e|aba739eb-7616-4a6e-b73e-d7cfeb691ca0|aba739eb-7616-4a6e-b73e-d7cfeb691ca0
+cba83e07-347d-4577-ba2f-e67be6969eb1|9f35c349-c54b-42a3-8421-cddc2095b835|9f35c349-c54b-42a3-8421-cddc2095b835
+d1cdba95-eb70-4ff1-a6c5-5cee258f8192|29e39fc5-d80c-485e-8b3e-c454b1d85925|29e39fc5-d80c-485e-8b3e-c454b1d85925
+d25da959-7011-4a9c-8097-fa5abe73072f|16da4909-e514-4ab9-bc69-48a495d27b9e|16da4909-e514-4ab9-bc69-48a495d27b9e
+d37bc74a-e036-4795-b5d7-37b257cbe85a|08039025-62bb-4555-9d44-dbf543075551|08039025-62bb-4555-9d44-dbf543075551
+d757ba9a-b02e-48e0-a5e5-70a03a096c45|7cd5b2b5-0894-42ea-b169-fbcc0983491f|7cd5b2b5-0894-42ea-b169-fbcc0983491f
+d9f78ef5-546c-464e-a407-6a26057b1882|6e305291-e733-43f4-aef6-df96fab531c5|6e305291-e733-43f4-aef6-df96fab531c5
+e078ba7b-c793-45ea-9fb2-dc112a30ecd9|371f8005-4ab1-4048-8e87-0510da46f72f|371f8005-4ab1-4048-8e87-0510da46f72f
+e1e0503b-359c-4443-bd60-13fdd9128177|07d6b9be-e49b-47b2-8566-5f878ba9dd92|07d6b9be-e49b-47b2-8566-5f878ba9dd92
+e3a932ba-ec0a-4ff5-9050-ccf80ef0e93b|ed7fd588-09f7-4a56-98cb-4a955c66a1e1|ed7fd588-09f7-4a56-98cb-4a955c66a1e1
+e3cda11f-0f00-47a3-b2c8-433eea4d564a|7426f700-2dc8-4b48-8268-0e7dec4e744c|7426f700-2dc8-4b48-8268-0e7dec4e744c
+e5fd4399-eac8-4f90-a0ba-7095803ea5a7|6adac46c-47a3-4c3d-a68c-19211b1b852e|6adac46c-47a3-4c3d-a68c-19211b1b852e
+e6690a2d-b0a0-41a6-8173-4e18db603e1b|ae3f6f84-7bd5-4a35-a777-8a43656e8823|ae3f6f84-7bd5-4a35-a777-8a43656e8823
+e8d6e82d-4a75-4343-8b55-131434570520|048d183c-f716-4f84-b458-2bf3a19e9cda|048d183c-f716-4f84-b458-2bf3a19e9cda
+eabf6c35-be6e-443c-853a-79e6fe751a17|533b206d-1508-441a-bfe4-555d7ccede9c|533b206d-1508-441a-bfe4-555d7ccede9c
+eee1d587-81a6-4292-8188-16989dca06dc|981a9697-50e6-4346-aab4-ba889e5f2584|981a9697-50e6-4346-aab4-ba889e5f2584
+eeed58d7-ede5-4af2-ac54-43a34de312e2|67a879da-3d9e-4684-b918-453fad8922d3|67a879da-3d9e-4684-b918-453fad8922d3
+f34424fa-27bd-4227-8c3d-82bdfa69592e|14ed2060-0f4c-4ce3-b502-dfe0ba6608c7|14ed2060-0f4c-4ce3-b502-dfe0ba6608c7
+f35370bf-6e16-4d7d-9a35-1b341eb2c73d|606bfe06-c167-4f1d-9446-3ba5bd6cedaa|606bfe06-c167-4f1d-9446-3ba5bd6cedaa
+f3fe495d-0ac2-4f5d-ade0-055c9ffc4e5f|023f432d-a114-4de7-b752-c5ab2ad3861e|023f432d-a114-4de7-b752-c5ab2ad3861e
+f524def4-a4f2-4179-ae1d-6cf291989836|48b9755d-1a30-43fe-b888-bc9f80ba968d|48b9755d-1a30-43fe-b888-bc9f80ba968d
+f8df8d46-ee59-42b4-a54d-e8163706192e|19a680b2-6f6a-4c0d-9ae5-37369c3cfbb1|19a680b2-6f6a-4c0d-9ae5-37369c3cfbb1
+f94a8314-dac1-4fd3-a181-24a63077e0ef|f16340c0-7dba-471f-94c6-e37a08c9153f|f16340c0-7dba-471f-94c6-e37a08c9153f
+fd47def6-d049-4242-979f-fad5ddd17139|8b9a5ee9-9f20-48a2-bc4d-35d5bf50a7d7|8b9a5ee9-9f20-48a2-bc4d-35d5bf50a7d7
+lost=0 duplicates=0
+X-Request-ID 4274cf00-1acd-44b1-a84b-4db3098779d9 api-1  | {"time": "2027-01-01T16:08:44.688738+00:00", "request_id": "2477db30-b378-4e78-be2d-d4fa8b006544", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.06}
+api-1  | {"time": "2027-01-01T16:08:44.941876+00:00", "request_id": "f46d8741-d380-47eb-bb75-99713eea775a", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.32}
+api-1  | {"time": "2027-01-01T16:08:45.200006+00:00", "request_id": "1058d8cb-8f0e-48cf-a15a-4440aed84571", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.82}
+api-1  | {"time": "2027-01-01T16:08:45.455025+00:00", "request_id": "4b04ac76-f8aa-471f-a3aa-2a3ae633af48", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.56}
+api-1  | {"time": "2027-01-01T16:08:45.555772+00:00", "request_id": "fc926127-c96a-4b07-86d1-34e797bf180e", "route": "/health", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.28}
+api-1  | {"time": "2027-01-01T16:08:45.708186+00:00", "request_id": "08b76905-cb79-4185-a88a-11a3138b404e", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 0.91}
+api-1  | {"time": "2027-01-01T16:08:45.964918+00:00", "request_id": "66315ec2-09dd-463b-9966-509f8cf8bf43", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.17}
+api-1  | {"time": "2027-01-01T16:08:46.218134+00:00", "request_id": "a73144c2-cbf4-4eea-a816-3dd52695284a", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.2}
+api-1  | {"time": "2027-01-01T16:08:46.472530+00:00", "request_id": "2257f8aa-4507-4032-aa39-af95a36cf8ca", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 2.15}
+api-1  | {"time": "2027-01-01T16:08:46.726811+00:00", "request_id": "3d645c7c-d011-4912-988c-d4b79f038882", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.14}
+api-1  | {"time": "2027-01-01T16:08:46.981618+00:00", "request_id": "41a57a04-11ce-4e7d-aa43-6d0930c5494b", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.39}
+api-1  | {"time": "2027-01-01T16:08:47.238057+00:00", "request_id": "7a8c2cba-53b8-45b0-9643-3ad6516b798d", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.97}
+api-1  | {"time": "2027-01-01T16:08:47.494273+00:00", "request_id": "99fdc282-931b-4622-95c2-ca999a7e5b52", "route": "/api/worker", "method": "GET", "status": 503, "instance": "7a7f75aa4173", "ms": 1.65}
+api-1  | {"time": "2027-01-01T16:08:47.498219+00:00", "request_id": "55caddf7-8aea-4789-93bd-804534cef988", "route": "/api/worker", "method": "GET", "status": 503, "instance": "7a7f75aa4173", "ms": 1.61}
+api-1  | {"time": "2027-01-01T16:08:48.788651+00:00", "request_id": "4bb8ba92-91c5-4645-91e6-a65795102134", "route": "/api/worker", "method": "GET", "status": 503, "instance": "7a7f75aa4173", "ms": 1.54}
+api-1  | {"time": "2027-01-01T16:08:48.791938+00:00", "request_id": "3596730a-d680-4640-8815-f1b33584a9aa", "route": "/health", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.21}
+api-1  | {"time": "2027-01-01T16:08:49.044056+00:00", "request_id": "00869336-6bf8-469e-9526-79e163ac2435", "route": "/api/worker", "method": "GET", "status": 503, "instance": "7a7f75aa4173", "ms": 2.8}
+api-1  | {"time": "2027-01-01T16:08:49.310523+00:00", "request_id": "2d5c83b1-ee56-4cbf-bd7c-c96f395ce44f", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 0.87}
+api-1  | {"time": "2027-01-01T16:08:49.315417+00:00", "request_id": "e0b8f550-18db-4f79-bee3-a66e1c0b960e", "route": "/api/worker", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 2.4}
+api-1  | {"time": "2027-01-01T16:08:49.422447+00:00", "request_id": "4274cf00-1acd-44b1-a84b-4db3098779d9", "route": "/health", "method": "GET", "status": 200, "instance": "7a7f75aa4173", "ms": 1.28}
+
+docker compose restart api
+ Container tflab179881961620193-api-1  Restarting
+ Container tflab179881961620193-api-1  Started
+Traceback (most recent call last):
+  File "~/taskflow-final-project/.git/dev/scripts/drill.py", line 148, in <module>
+    failure()
+    ~~~~~~~^^
+  File "~/taskflow-final-project/.git/dev/scripts/drill.py", line 75, in failure
+    restart("api", "restart")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "~/taskflow-final-project/.git/dev/scripts/drill.py", line 35, in restart
+    wait(lambda: call(path) == control)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/taskflow-final-project/.git/dev/scripts/drill.py", line 24, in wait
+    if check():
+       ~~~~~^^
+  File "~/taskflow-final-project/.git/dev/scripts/drill.py", line 35, in <lambda>
+    wait(lambda: call(path) == control)
+                 ~~~~^^^^^^
+  File "~/taskflow-final-project/.git/dev/scripts/client.py", line 25, in call
+    data = json.load(res) if res.status != 204 else None
+           ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

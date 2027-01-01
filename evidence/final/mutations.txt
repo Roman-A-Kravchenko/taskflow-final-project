@@ -1,0 +1,911 @@
+2027-01-01T16:09:21.531206+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_auth
+{"time": "2027-01-01T16:09:22.156758+00:00", "request_id": "1846de1e-a8b8-4fd3-b153-2d50dd1e07a9", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 11.14}
+{"time": "2027-01-01T16:09:22.157151+00:00", "request_id": "2c5a3aee-c8ff-484e-a406-1b76c50754bf", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.05}
+{"time": "2027-01-01T16:09:22.157355+00:00", "request_id": "77986620-d546-445f-bb5e-3c36ddff9671", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:22.157570+00:00", "request_id": "b068654b-636e-446b-ad2e-274af6c10b08", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:22.157728+00:00", "request_id": "e9baf9e2-e5a0-421e-94dc-beaaa5cd5590", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:22.157895+00:00", "request_id": "58257798-7b57-468f-88a1-dbec8cb7fbc4", "route": "/api/history", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:22.158046+00:00", "request_id": "190273fc-1c58-48d9-a0cb-e54dec63c4b7", "route": "/api/history", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:22.158199+00:00", "request_id": "405794e0-1fbe-4a5c-9e7d-0b9421827d7c", "route": "/api/worker", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:22.158336+00:00", "request_id": "6488cda9-fa16-47f5-920e-bfc20d4d1cc5", "route": "/api/worker", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.02}
+{"time": "2027-01-01T16:09:22.158510+00:00", "request_id": "9c0f4d35-bb1a-4b33-aafe-239e0d6f4093", "route": "/api/tasks", "method": "POST", "status": 401, "instance": "ff1b780ff233", "ms": 0.02}
+ test_auth (tests.test_guards.Guards.test_auth) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.121s
+
+OK
+ exit= 0
+2027-01-01T16:09:22.215787+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_auth
+{"time": "2027-01-01T16:09:22.844214+00:00", "request_id": "1aca2195-c7fb-48ae-9351-924509d617d5", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 12.0}
+{"time": "2027-01-01T16:09:22.845840+00:00", "request_id": "7e06438a-f75a-4ac0-b106-8272719922cb", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.27}
+ test_auth (tests.test_guards.Guards.test_auth) ... FAIL
+
+======================================================================
+FAIL: test_auth (tests.test_guards.Guards.test_auth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpv6w0hb_h/tests/test_guards.py", line 56, in test_auth
+    self.call(route, 401, user="wrong")
+  File "/tmp/tmpv6w0hb_h/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 200 != 401 : tasks
+
+----------------------------------------------------------------------
+Ran 1 test in 0.119s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:22.906536+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_auth
+{"time": "2027-01-01T16:09:23.492254+00:00", "request_id": "9f0a98de-4a1d-4d9b-9fdc-f888a783c7b2", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 11.78}
+{"time": "2027-01-01T16:09:23.492658+00:00", "request_id": "16745d9d-660b-4b5b-903e-e067b17858c2", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.05}
+{"time": "2027-01-01T16:09:23.492858+00:00", "request_id": "6dd1dab3-2fc3-4cba-8b7e-812d336cea18", "route": "/api/tasks", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:23.493074+00:00", "request_id": "3520e354-bdf1-4fdc-afbf-fd85ea56ec76", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.04}
+{"time": "2027-01-01T16:09:23.493244+00:00", "request_id": "8133ef2c-8bf6-45bb-88fa-9ca79c608375", "route": "/api/statistics", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:23.493456+00:00", "request_id": "7722720a-2bdb-4803-8004-f8fe556d45ec", "route": "/api/history", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:23.493599+00:00", "request_id": "bedfff3f-c324-4deb-adbf-3742f7ab02a3", "route": "/api/history", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:23.493745+00:00", "request_id": "f40d7bd1-1e55-492d-be15-c930d43c7375", "route": "/api/worker", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.03}
+{"time": "2027-01-01T16:09:23.493870+00:00", "request_id": "b391ee15-94bb-452f-bcd0-52806bb6a8b5", "route": "/api/worker", "method": "GET", "status": 401, "instance": "ff1b780ff233", "ms": 0.02}
+{"time": "2027-01-01T16:09:23.494009+00:00", "request_id": "e4b51e5f-b914-46d6-add5-c304082f0cd9", "route": "/api/tasks", "method": "POST", "status": 401, "instance": "ff1b780ff233", "ms": 0.02}
+ test_auth (tests.test_guards.Guards.test_auth) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.116s
+
+OK
+ exit= 0
+auth PASS -> FAIL -> PASS
+2027-01-01T16:09:23.560892+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_operator
+{"time": "2027-01-01T16:09:24.166900+00:00", "request_id": "dd5d4663-fb6a-4f54-b87b-edd1a8a50dac", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 6.85}
+{"time": "2027-01-01T16:09:24.167335+00:00", "request_id": "a08d199f-911c-44ac-9d65-0df52fb67254", "route": "/api/worker", "method": "GET", "status": 403, "instance": "ff1b780ff233", "ms": 0.09}
+ test_operator (tests.test_guards.Guards.test_operator) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.112s
+
+OK
+ exit= 0
+2027-01-01T16:09:24.224600+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_operator
+{"time": "2027-01-01T16:09:24.813085+00:00", "request_id": "ed26f898-90ab-43f6-b61f-4fa99ad1c435", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 7.4}
+{"time": "2027-01-01T16:09:24.813914+00:00", "request_id": "6ec256f6-b3d4-4a19-91a4-4e64447d8ce0", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.46}
+ test_operator (tests.test_guards.Guards.test_operator) ... FAIL
+
+======================================================================
+FAIL: test_operator (tests.test_guards.Guards.test_operator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp6ie5850t/tests/test_guards.py", line 63, in test_operator
+    self.call("worker", 403, user="bob")
+  File "/tmp/tmp6ie5850t/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 200 != 403 : worker
+
+----------------------------------------------------------------------
+Ran 1 test in 0.116s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:24.883760+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_operator
+{"time": "2027-01-01T16:09:25.502961+00:00", "request_id": "fb121171-91c9-4ba3-8b14-37c1296a1e0a", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 7.18}
+{"time": "2027-01-01T16:09:25.503433+00:00", "request_id": "77e8e4ca-afa1-4a90-bd47-0efe5778ad8d", "route": "/api/worker", "method": "GET", "status": 403, "instance": "ff1b780ff233", "ms": 0.13}
+ test_operator (tests.test_guards.Guards.test_operator) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.121s
+
+OK
+ exit= 0
+operator PASS -> FAIL -> PASS
+2027-01-01T16:09:25.564329+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_detail
+{"time": "2027-01-01T16:09:26.150150+00:00", "request_id": "f63c26a9-b3b9-437d-8db5-66fa82694976", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 11.25}
+{"time": "2027-01-01T16:09:26.152603+00:00", "request_id": "eee3a6e7-7f52-49bf-8489-29cf38096f7d", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 404, "instance": "ff1b780ff233", "ms": 1.92}
+{"time": "2027-01-01T16:09:26.153827+00:00", "request_id": "d9c2f5a4-04c1-4002-9823-bd94af091f9c", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 404, "instance": "ff1b780ff233", "ms": 0.99}
+{"time": "2027-01-01T16:09:26.154656+00:00", "request_id": "066f7c15-cb2f-460c-917d-ee7dc34ebd14", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 404, "instance": "ff1b780ff233", "ms": 0.64}
+{"time": "2027-01-01T16:09:26.155417+00:00", "request_id": "05cb8abb-2510-4087-9367-a94d323abc65", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.59}
+ test_detail (tests.test_guards.Guards.test_detail) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.117s
+
+OK
+ exit= 0
+2027-01-01T16:09:26.210152+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_detail
+{"time": "2027-01-01T16:09:26.816772+00:00", "request_id": "af739417-7bdc-4a16-a586-edaa5c8f5863", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 12.94}
+{"time": "2027-01-01T16:09:26.819127+00:00", "request_id": "1bbb1105-ec21-4aef-9032-1bd4016e9ca0", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.78}
+ test_detail (tests.test_guards.Guards.test_detail) ... FAIL
+
+======================================================================
+FAIL: test_detail (tests.test_guards.Guards.test_detail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp4d9bvjx3/tests/test_guards.py", line 68, in test_detail
+    self.call(path, 404, method, {"title": "beta"} if method == "PATCH" else None,
+  File "/tmp/tmp4d9bvjx3/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 200 != 404 : tasks/6449cc45-4fe4-4d04-b2b0-29b74f8cd0b4
+
+----------------------------------------------------------------------
+Ran 1 test in 0.137s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:26.877505+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_detail
+{"time": "2027-01-01T16:09:27.486589+00:00", "request_id": "79063c75-99c2-4d0e-95dd-1b3913c01fcf", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 11.34}
+{"time": "2027-01-01T16:09:27.488673+00:00", "request_id": "c70e401d-2ea5-4698-b5b7-d1cc11096fdf", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 404, "instance": "ff1b780ff233", "ms": 1.64}
+{"time": "2027-01-01T16:09:27.489896+00:00", "request_id": "1f874941-f26d-4212-a057-1f518764f23e", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 404, "instance": "ff1b780ff233", "ms": 1.01}
+{"time": "2027-01-01T16:09:27.490948+00:00", "request_id": "efc4c30c-18c4-46ee-b991-567d75972566", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 404, "instance": "ff1b780ff233", "ms": 0.86}
+{"time": "2027-01-01T16:09:27.491757+00:00", "request_id": "9b907dfb-6cc9-4ac2-965b-774f3a29eca7", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.6}
+ test_detail (tests.test_guards.Guards.test_detail) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.115s
+
+OK
+ exit= 0
+detail PASS -> FAIL -> PASS
+2027-01-01T16:09:27.553036+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_list
+{"time": "2027-01-01T16:09:28.136678+00:00", "request_id": "d13eeb08-6a8b-4a26-871b-b80fa8d811f3", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.73}
+{"time": "2027-01-01T16:09:28.140361+00:00", "request_id": "272f2dcf-7c11-44ad-8375-e3eb6ef7c718", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.38}
+{"time": "2027-01-01T16:09:28.142769+00:00", "request_id": "08f38dae-b48a-416f-aa27-55124e579f5d", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.16}
+ test_list (tests.test_guards.Guards.test_list) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+OK
+ exit= 0
+2027-01-01T16:09:28.200940+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_list
+{"time": "2027-01-01T16:09:28.814126+00:00", "request_id": "389b6c04-2371-41f9-b1e0-d1e5365d5dbe", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 13.01}
+{"time": "2027-01-01T16:09:28.818345+00:00", "request_id": "65db1992-8ac4-49be-9e49-c54b685d9c09", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.72}
+ test_list (tests.test_guards.Guards.test_list) ... FAIL
+
+======================================================================
+FAIL: test_list (tests.test_guards.Guards.test_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpxrae3goj/tests/test_guards.py", line 75, in test_list
+    self.assertEqual(self.call(route, 200, user="bob")["total"], 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.133s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:28.876871+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_list
+{"time": "2027-01-01T16:09:29.456891+00:00", "request_id": "ffa8075f-56ec-4b59-aa29-dcaf840af590", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 11.43}
+{"time": "2027-01-01T16:09:29.460640+00:00", "request_id": "7f3307bd-f214-4f10-b34c-8a5740af3d63", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.41}
+{"time": "2027-01-01T16:09:29.462885+00:00", "request_id": "5f39fea8-f68a-470d-81be-33d9bd57cbf3", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.02}
+ test_list (tests.test_guards.Guards.test_list) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.115s
+
+OK
+ exit= 0
+list PASS -> FAIL -> PASS
+2027-01-01T16:09:29.517603+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_stats
+{"time": "2027-01-01T16:09:30.071617+00:00", "request_id": "85aef314-a941-4b34-a98f-29c380207ee9", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 13.02}
+{"time": "2027-01-01T16:09:30.075013+00:00", "request_id": "5e980b06-1f2d-4a3f-b867-fc10113692bc", "route": "/api/statistics", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.89}
+ test_stats (tests.test_guards.Guards.test_stats) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.113s
+
+OK
+ exit= 0
+2027-01-01T16:09:30.141817+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_stats
+{"time": "2027-01-01T16:09:30.735065+00:00", "request_id": "d6d28bf8-38a6-498c-b0b2-3b4b0ade5444", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.95}
+{"time": "2027-01-01T16:09:30.737277+00:00", "request_id": "4cd94c5a-278d-450e-bb22-663434b19276", "route": "/api/statistics", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.83}
+ test_stats (tests.test_guards.Guards.test_stats) ... FAIL
+
+======================================================================
+FAIL: test_stats (tests.test_guards.Guards.test_stats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp1dd3y3sh/tests/test_guards.py", line 79, in test_stats
+    self.assertEqual(self.call("statistics", 200, user="bob")["total"], 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:30.811802+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_stats
+{"time": "2027-01-01T16:09:31.415679+00:00", "request_id": "7415fdf5-d7e2-4a88-9bcb-9b3faaf0796b", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 12.05}
+{"time": "2027-01-01T16:09:31.418483+00:00", "request_id": "081cb2a4-37dd-4a62-91a4-4cdac7f4d089", "route": "/api/statistics", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 2.4}
+ test_stats (tests.test_guards.Guards.test_stats) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.149s
+
+OK
+ exit= 0
+stats PASS -> FAIL -> PASS
+2027-01-01T16:09:31.487982+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_journal
+{"time": "2027-01-01T16:09:32.098907+00:00", "request_id": "a8672763-d39b-4ffe-9382-62607578d264", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 11.91}
+{"time": "2027-01-01T16:09:32.108587+00:00", "request_id": "6ca29f62-2746-40fd-8784-df2bc81a73f9", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.68}
+{"time": "2027-01-01T16:09:32.110086+00:00", "request_id": "3d90e2c5-fc92-4392-ad4f-f1838cc885a9", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.25}
+{"time": "2027-01-01T16:09:32.112199+00:00", "request_id": "40d44070-38e5-4fbb-b5a5-086498bb0d02", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.75}
+{"time": "2027-01-01T16:09:32.113699+00:00", "request_id": "a07f97a2-7ea2-4cb6-9cd9-2c2fc983c14e", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.23}
+{"time": "2027-01-01T16:09:32.116166+00:00", "request_id": "b9e35fca-67ee-4718-bffd-5dba39c5c07d", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 204, "instance": "ff1b780ff233", "ms": 2.25}
+{"time": "2027-01-01T16:09:32.119452+00:00", "request_id": "15dad719-1f70-4c70-85b6-4951945a5e5d", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.17}
+{"time": "2027-01-01T16:09:32.120663+00:00", "request_id": "c9f55abd-753f-45bd-838a-1a9309790f4f", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.95}
+{"time": "2027-01-01T16:09:32.121829+00:00", "request_id": "03bc2c20-22f2-4f83-bdb7-87e6e6afffe7", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.96}
+{"time": "2027-01-01T16:09:32.122903+00:00", "request_id": "67f6a0bc-ee4d-4c25-afe0-91dc3840f6ec", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.87}
+ test_journal (tests.test_guards.Guards.test_journal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.145s
+
+OK
+ exit= 0
+2027-01-01T16:09:32.202608+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_journal
+{"time": "2027-01-01T16:09:32.842822+00:00", "request_id": "cf6d9c0e-b53c-49a4-8a3a-350632a88aea", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 13.39}
+{"time": "2027-01-01T16:09:32.851251+00:00", "request_id": "03391074-ec42-440b-857c-842744e9096d", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.11}
+{"time": "2027-01-01T16:09:32.852782+00:00", "request_id": "a890f682-68ff-4b1d-bf32-1fab4efbbb55", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.3}
+ test_journal (tests.test_guards.Guards.test_journal) ... FAIL
+
+======================================================================
+FAIL: test_journal (tests.test_guards.Guards.test_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp3ugerfyh/tests/test_guards.py", line 87, in test_journal
+    self.assertEqual(self.call(route, 200, user="bob")["total"], 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.137s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:32.908971+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_journal
+{"time": "2027-01-01T16:09:33.512032+00:00", "request_id": "a06c9762-4e99-4f66-ae31-97b7dbd7a687", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.36}
+{"time": "2027-01-01T16:09:33.524109+00:00", "request_id": "f187f8f2-3eab-4e16-be8f-bdcdc5012b83", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 5.41}
+{"time": "2027-01-01T16:09:33.525849+00:00", "request_id": "3233fc9f-0665-4af9-b6ff-ad68414d6d02", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.51}
+{"time": "2027-01-01T16:09:33.528060+00:00", "request_id": "e7456d1f-d85a-44a8-9e7c-ef1c86fd94c5", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.89}
+{"time": "2027-01-01T16:09:33.532649+00:00", "request_id": "40eac928-c3df-40de-9c7d-ef1b18df06a9", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 4.37}
+{"time": "2027-01-01T16:09:33.535315+00:00", "request_id": "d8b6fae2-03f5-463c-8d5b-6545cff04f73", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 204, "instance": "ff1b780ff233", "ms": 2.42}
+{"time": "2027-01-01T16:09:33.538470+00:00", "request_id": "c2155687-66e3-4c92-a56f-9668a1a3018b", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.12}
+{"time": "2027-01-01T16:09:33.539596+00:00", "request_id": "a2f1be39-bdcf-4b28-b18f-47ffdbb3bcd9", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.93}
+{"time": "2027-01-01T16:09:33.540768+00:00", "request_id": "33d4db28-67c0-4952-9c6d-c6e9af6012eb", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.99}
+{"time": "2027-01-01T16:09:33.541912+00:00", "request_id": "bec0b9c9-a812-4964-a381-c37f5e4383f8", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.96}
+ test_journal (tests.test_guards.Guards.test_journal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.146s
+
+OK
+ exit= 0
+journal PASS -> FAIL -> PASS
+2027-01-01T16:09:33.597128+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_input
+{"time": "2027-01-01T16:09:34.154961+00:00", "request_id": "c71970f9-62b4-440e-83f2-1ad0ea59f666", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.12}
+{"time": "2027-01-01T16:09:34.155920+00:00", "request_id": "4fd8995c-0359-48bb-a846-0335e29efca2", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.07}
+{"time": "2027-01-01T16:09:34.156196+00:00", "request_id": "89130120-5165-4c3d-8802-ea8998cc12db", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.1}
+{"time": "2027-01-01T16:09:34.156416+00:00", "request_id": "22ccea40-cf82-4eeb-806d-fb596dfa9e11", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.06}
+{"time": "2027-01-01T16:09:34.156614+00:00", "request_id": "0bbff3d9-c23b-42d6-b772-be738bbd0b0d", "route": "/api/tasks", "method": "GET", "status": 422, "instance": "ff1b780ff233", "ms": 0.05}
+{"time": "2027-01-01T16:09:34.167323+00:00", "request_id": "6a3637f3-977d-4443-a4ee-b62052949b1f", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 10.58}
+ test_input (tests.test_guards.Guards.test_input) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.109s
+
+OK
+ exit= 0
+2027-01-01T16:09:34.224614+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_input
+{"time": "2027-01-01T16:09:34.805173+00:00", "request_id": "f256b68f-8f4b-449d-aefe-580eca6afdfd", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 11.37}
+ test_input (tests.test_guards.Guards.test_input) ... FAIL
+
+======================================================================
+FAIL: test_input (tests.test_guards.Guards.test_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmphlrsk5ce/tests/test_guards.py", line 94, in test_input
+    self.call("tasks", 422, "POST", body)
+  File "/tmp/tmphlrsk5ce/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 201 != 422 : tasks
+
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:34.866317+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_input
+{"time": "2027-01-01T16:09:35.435163+00:00", "request_id": "c8cc1140-b4a8-451e-8946-79ebb322a0f6", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.13}
+{"time": "2027-01-01T16:09:35.436210+00:00", "request_id": "ba103e99-bcdd-4e6c-8bf1-89ed70569e46", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.08}
+{"time": "2027-01-01T16:09:35.436542+00:00", "request_id": "3ef3ab31-319e-4d6c-9889-1fccbe9a9396", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.11}
+{"time": "2027-01-01T16:09:35.436769+00:00", "request_id": "00fa163a-9344-4c63-9680-3f65de9dadd4", "route": "/api/tasks", "method": "POST", "status": 422, "instance": "ff1b780ff233", "ms": 0.05}
+{"time": "2027-01-01T16:09:35.436981+00:00", "request_id": "423d9193-5be2-40ba-a415-f68470a95299", "route": "/api/tasks", "method": "GET", "status": 422, "instance": "ff1b780ff233", "ms": 0.05}
+{"time": "2027-01-01T16:09:35.453560+00:00", "request_id": "bc70e80d-a8ac-494e-8edd-f2a16e45e46f", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 16.43}
+ test_input (tests.test_guards.Guards.test_input) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.128s
+
+OK
+ exit= 0
+input PASS -> FAIL -> PASS
+2027-01-01T16:09:35.520550+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+2027-01-01T16:09:35.667897+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... 
+  test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'id': 8}") ... FAIL
+
+======================================================================
+FAIL: test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'id': 8}")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpswjaf2wd/tests/test_domain.py", line 28, in test_invalid
+    with self.subTest(item=str(item)[:30]), self.assertRaises(Invalid):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:35.818708+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+extra PASS -> FAIL -> PASS
+2027-01-01T16:09:35.965778+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+2027-01-01T16:09:36.101974+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... 
+  test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'status': 'inva") ... FAIL
+
+======================================================================
+FAIL: test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'status': 'inva")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpsa45nd68/tests/test_domain.py", line 28, in test_invalid
+    with self.subTest(item=str(item)[:30]), self.assertRaises(Invalid):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:36.261315+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+status PASS -> FAIL -> PASS
+2027-01-01T16:09:36.412159+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+2027-01-01T16:09:36.553295+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... 
+  test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'due_date': '20") ... FAIL
+
+======================================================================
+FAIL: test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'due_date': '20")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpddmtgtdp/tests/test_domain.py", line 28, in test_invalid
+    with self.subTest(item=str(item)[:30]), self.assertRaises(Invalid):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:36.692777+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+date PASS -> FAIL -> PASS
+2027-01-01T16:09:36.834802+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+2027-01-01T16:09:36.970599+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... 
+  test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'description': ") ... FAIL
+
+======================================================================
+FAIL: test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'x', 'description': ")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmphb1nmf9p/tests/test_domain.py", line 28, in test_invalid
+    with self.subTest(item=str(item)[:30]), self.assertRaises(Invalid):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:37.101072+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+description PASS -> FAIL -> PASS
+2027-01-01T16:09:37.231061+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+2027-01-01T16:09:37.363803+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... 
+  test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'xxxxxxxxxxxxxxxxxxx") ... FAIL
+
+======================================================================
+FAIL: test_invalid (tests.test_domain.TaskValidation.test_invalid) (item="{'title': 'xxxxxxxxxxxxxxxxxxx")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp_wljv_u5/tests/test_domain.py", line 28, in test_invalid
+    with self.subTest(item=str(item)[:30]), self.assertRaises(Invalid):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:37.493668+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_invalid
+ test_invalid (tests.test_domain.TaskValidation.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+title PASS -> FAIL -> PASS
+2027-01-01T16:09:37.629620+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_bad_pages
+ test_bad_pages (tests.test_domain.TaskValidation.test_bad_pages) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+2027-01-01T16:09:37.765890+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_bad_pages
+ test_bad_pages (tests.test_domain.TaskValidation.test_bad_pages) ... FAIL
+
+======================================================================
+FAIL: test_bad_pages (tests.test_domain.TaskValidation.test_bad_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp1kkps9oi/tests/test_domain.py", line 37, in test_bad_pages
+    with self.assertRaises(Invalid):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:37.895106+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_domain.TaskValidation.test_bad_pages
+ test_bad_pages (tests.test_domain.TaskValidation.test_bad_pages) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+ exit= 0
+page PASS -> FAIL -> PASS
+2027-01-01T16:09:38.025129+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_version
+{"time": "2027-01-01T16:09:38.608234+00:00", "request_id": "c2a048ed-ac49-4680-97ec-5fe900b08e96", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.98}
+{"time": "2027-01-01T16:09:38.612817+00:00", "request_id": "c84a3d5d-c071-45bb-8f61-4106d513fc1a", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "ff1b780ff233", "ms": 4.05}
+{"time": "2027-01-01T16:09:38.614365+00:00", "request_id": "4349721a-b415-4ecb-8062-de9959eae65a", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 412, "instance": "ff1b780ff233", "ms": 1.33}
+{"time": "2027-01-01T16:09:38.618490+00:00", "request_id": "9b6b6107-a595-483d-82df-dccf5abaf7d5", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 412, "instance": "ff1b780ff233", "ms": 3.84}
+{"time": "2027-01-01T16:09:38.620337+00:00", "request_id": "057dc476-6f8b-4d8d-bc59-a1b0ea1144bc", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.63}
+ test_version (tests.test_guards.Guards.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.126s
+
+OK
+ exit= 0
+2027-01-01T16:09:38.678343+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_version
+{"time": "2027-01-01T16:09:39.284746+00:00", "request_id": "c6b2ae81-7003-4046-ac32-6d08a2ecd29e", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 11.81}
+{"time": "2027-01-01T16:09:39.288346+00:00", "request_id": "7a635820-779b-431d-b26b-7220f58187f2", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "ff1b780ff233", "ms": 3.11}
+{"time": "2027-01-01T16:09:39.290200+00:00", "request_id": "88cb7038-df6b-402c-961c-e98b4549aa73", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "ff1b780ff233", "ms": 1.59}
+ test_version (tests.test_guards.Guards.test_version) ... FAIL
+
+======================================================================
+FAIL: test_version (tests.test_guards.Guards.test_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpw37pk2r7/tests/test_guards.py", line 101, in test_version
+    self.call(path, 412, "PATCH", {"title": "two"}, version=1)
+  File "/tmp/tmpw37pk2r7/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 200 != 412 : tasks/909573ad-827f-44a2-95bc-caff078f18ef
+
+----------------------------------------------------------------------
+Ran 1 test in 0.138s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:39.360397+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_version
+{"time": "2027-01-01T16:09:39.996092+00:00", "request_id": "37b868ba-3bf7-4068-82b3-f6a994c820f2", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 13.04}
+{"time": "2027-01-01T16:09:39.999829+00:00", "request_id": "3bf68ae6-cc80-4ef0-a28f-d9192bdb0f9d", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 200, "instance": "ff1b780ff233", "ms": 3.16}
+{"time": "2027-01-01T16:09:40.001054+00:00", "request_id": "f87b6d54-ab3d-4527-b525-3b8aa051e2e4", "route": "/api/tasks/<uuid:task_id>", "method": "PATCH", "status": 412, "instance": "ff1b780ff233", "ms": 0.96}
+{"time": "2027-01-01T16:09:40.002089+00:00", "request_id": "e4359f51-d6d8-41f2-a7db-591d4c58513b", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 412, "instance": "ff1b780ff233", "ms": 0.8}
+{"time": "2027-01-01T16:09:40.003081+00:00", "request_id": "fd3aecca-9754-4559-80a5-0eaddd1d4429", "route": "/api/tasks/<uuid:task_id>", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.77}
+ test_version (tests.test_guards.Guards.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.132s
+
+OK
+ exit= 0
+version PASS -> FAIL -> PASS
+2027-01-01T16:09:40.065763+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_required
+{"time": "2027-01-01T16:09:40.646078+00:00", "request_id": "e51b8a56-5028-4b71-8f8b-90e4c95867d3", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 11.39}
+{"time": "2027-01-01T16:09:40.649075+00:00", "request_id": "f41a8019-c3f2-4bee-8892-b0d8fcc0ca12", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 428, "instance": "ff1b780ff233", "ms": 2.53}
+ test_required (tests.test_guards.Guards.test_required) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.110s
+
+OK
+ exit= 0
+2027-01-01T16:09:40.704365+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_required
+{"time": "2027-01-01T16:09:41.290217+00:00", "request_id": "c1c1d88c-8c5a-4c86-b815-b28b32f721a1", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.72}
+{"time": "2027-01-01T16:09:41.292717+00:00", "request_id": "807b8474-2774-462e-ba71-6eb183ab1b1f", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 412, "instance": "ff1b780ff233", "ms": 2.01}
+ test_required (tests.test_guards.Guards.test_required) ... FAIL
+
+======================================================================
+FAIL: test_required (tests.test_guards.Guards.test_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpdf2oize8/tests/test_guards.py", line 106, in test_required
+    self.call(self.create(), 428, "DELETE")
+  File "/tmp/tmpdf2oize8/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 412 != 428 : tasks/5d289e5e-0ada-4419-a0fb-09aca3a09336
+
+----------------------------------------------------------------------
+Ran 1 test in 0.113s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:41.352754+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_required
+{"time": "2027-01-01T16:09:41.908515+00:00", "request_id": "73d34a71-c4e6-4698-afd2-ea541bd10adf", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.72}
+{"time": "2027-01-01T16:09:41.911879+00:00", "request_id": "ade82098-5dac-41e4-8acb-d8948e52fba9", "route": "/api/tasks/<uuid:task_id>", "method": "DELETE", "status": 428, "instance": "ff1b780ff233", "ms": 2.88}
+ test_required (tests.test_guards.Guards.test_required) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.106s
+
+OK
+ exit= 0
+required PASS -> FAIL -> PASS
+2027-01-01T16:09:41.968418+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_atomic
+{"request_id": "d16a7262-63ff-4bd0-aebc-86ee2ffa6124", "exception": "IntegrityError"}
+{"time": "2027-01-01T16:09:42.550598+00:00", "request_id": "d16a7262-63ff-4bd0-aebc-86ee2ffa6124", "route": "/api/tasks", "method": "POST", "status": 503, "instance": "ff1b780ff233", "ms": 11.2}
+{"time": "2027-01-01T16:09:42.554830+00:00", "request_id": "65ddda4e-fd8e-4667-9242-c5c33986e791", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.78}
+ test_atomic (tests.test_guards.Guards.test_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.119s
+
+OK
+ exit= 0
+2027-01-01T16:09:42.628937+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_atomic
+{"request_id": "6a951b1d-a883-4dba-82b8-1e19d47969ed", "exception": "IntegrityError"}
+{"time": "2027-01-01T16:09:43.267219+00:00", "request_id": "6a951b1d-a883-4dba-82b8-1e19d47969ed", "route": "/api/tasks", "method": "POST", "status": 503, "instance": "ff1b780ff233", "ms": 12.34}
+{"time": "2027-01-01T16:09:43.270701+00:00", "request_id": "201be277-687f-4b46-b58c-cabf192706fc", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.17}
+ test_atomic (tests.test_guards.Guards.test_atomic) ... FAIL
+
+======================================================================
+FAIL: test_atomic (tests.test_guards.Guards.test_atomic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpjc050bvg/tests/test_guards.py", line 133, in test_atomic
+    self.assertEqual(self.call("tasks", 200)["total"], 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.121s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:43.329897+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_atomic
+{"request_id": "077882cc-805e-42e3-a7dd-fcbab21370ea", "exception": "IntegrityError"}
+{"time": "2027-01-01T16:09:43.926319+00:00", "request_id": "077882cc-805e-42e3-a7dd-fcbab21370ea", "route": "/api/tasks", "method": "POST", "status": 503, "instance": "ff1b780ff233", "ms": 10.97}
+{"time": "2027-01-01T16:09:43.930006+00:00", "request_id": "d190f0d7-d90c-4c68-af50-4b4388afdc50", "route": "/api/tasks", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.34}
+ test_atomic (tests.test_guards.Guards.test_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.120s
+
+OK
+ exit= 0
+atomic PASS -> FAIL -> PASS
+2027-01-01T16:09:43.992013+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_replay
+{"time": "2027-01-01T16:09:44.591031+00:00", "request_id": "f1983bdf-7908-497d-8a9b-52a6b8b64cdb", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 13.24}
+{"time": "2027-01-01T16:09:44.600096+00:00", "request_id": "222a5505-ac48-4b94-92a8-c615b6564c0f", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.38}
+deliveries=2, history rows= 1
+{"time": "2027-01-01T16:09:44.604737+00:00", "request_id": "1c6ab563-af97-4cab-923d-21781d11d95f", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.44}
+ test_replay (tests.test_guards.Guards.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.128s
+
+OK
+ exit= 0
+2027-01-01T16:09:44.664230+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_replay
+{"time": "2027-01-01T16:09:45.228430+00:00", "request_id": "95d74e15-20d5-45c3-8daa-25c5e0f93bde", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.78}
+{"time": "2027-01-01T16:09:45.237312+00:00", "request_id": "66e2a7b4-b1b7-4432-810f-e20d8e851862", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.46}
+deliveries=2, history rows= 2
+ test_replay (tests.test_guards.Guards.test_replay) ... FAIL
+
+======================================================================
+FAIL: test_replay (tests.test_guards.Guards.test_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp21bjx0sn/tests/test_guards.py", line 146, in test_replay
+    self.assertEqual(count, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.113s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:45.293711+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_replay
+{"time": "2027-01-01T16:09:45.852589+00:00", "request_id": "676491db-813f-4c25-bc5e-2a95f26184f7", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.89}
+{"time": "2027-01-01T16:09:45.861251+00:00", "request_id": "baa61f6c-3605-40ce-861b-c263714fd3b0", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.41}
+deliveries=2, history rows= 1
+{"time": "2027-01-01T16:09:45.865736+00:00", "request_id": "b40684cb-2592-4c94-ac10-def25c7aa273", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.37}
+ test_replay (tests.test_guards.Guards.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.116s
+
+OK
+ exit= 0
+replay PASS -> FAIL -> PASS
+2027-01-01T16:09:45.922023+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_ready
+{"request_id": "a1562e02-d214-4925-a6fe-6572fb397bdc", "exception": "ProgrammingError"}
+{"time": "2027-01-01T16:09:46.531755+00:00", "request_id": "a1562e02-d214-4925-a6fe-6572fb397bdc", "route": "/health", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 9.45}
+ test_ready (tests.test_guards.Guards.test_ready) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.115s
+
+OK
+ exit= 0
+2027-01-01T16:09:46.583078+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_ready
+{"time": "2027-01-01T16:09:47.156782+00:00", "request_id": "e030b610-163b-4f7d-ad24-2374b839073b", "route": "/health", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 8.57}
+ test_ready (tests.test_guards.Guards.test_ready) ... FAIL
+
+======================================================================
+FAIL: test_ready (tests.test_guards.Guards.test_ready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp5h571bu8/tests/test_guards.py", line 166, in test_ready
+    self.assertEqual(self.app.test_client().get("/health").status_code, 503)
+AssertionError: 200 != 503
+
+----------------------------------------------------------------------
+Ran 1 test in 0.103s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:47.209831+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_ready
+{"request_id": "4772287c-b463-4149-af96-8e8238508658", "exception": "ProgrammingError"}
+{"time": "2027-01-01T16:09:47.789939+00:00", "request_id": "4772287c-b463-4149-af96-8e8238508658", "route": "/health", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 10.01}
+ test_ready (tests.test_guards.Guards.test_ready) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.115s
+
+OK
+ exit= 0
+ready PASS -> FAIL -> PASS
+2027-01-01T16:09:47.853628+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_age
+{"time": "2027-01-01T16:09:48.457204+00:00", "request_id": "19eb890d-37ce-49e8-9daa-4970ad6b3c8c", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 14.1}
+{"time": "2027-01-01T16:09:48.460386+00:00", "request_id": "52436a49-c740-4e55-afef-b9b01ed1f190", "route": "/api/worker", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 1.27}
+ test_age (tests.test_guards.Guards.test_age) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.120s
+
+OK
+ exit= 0
+2027-01-01T16:09:48.517911+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_age
+{"time": "2027-01-01T16:09:49.088771+00:00", "request_id": "ccd28e0c-672c-4090-b8a8-daff6509e03f", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.39}
+{"time": "2027-01-01T16:09:49.091652+00:00", "request_id": "d65430ac-65d1-4781-aec0-15ec4ad29bf9", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 1.0}
+ test_age (tests.test_guards.Guards.test_age) ... FAIL
+
+======================================================================
+FAIL: test_age (tests.test_guards.Guards.test_age)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpbz7ki3j7/tests/test_guards.py", line 161, in test_age
+    self.assertEqual(self.call("worker", 503)["pending"], 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpbz7ki3j7/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 200 != 503 : worker
+
+----------------------------------------------------------------------
+Ran 1 test in 0.112s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:49.147346+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_age
+{"time": "2027-01-01T16:09:49.731247+00:00", "request_id": "25300175-afd8-4bce-ba7e-68edc88acc28", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.65}
+{"time": "2027-01-01T16:09:49.734283+00:00", "request_id": "28e49a92-2d44-4895-82e9-7c1690e080c9", "route": "/api/worker", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 1.12}
+ test_age (tests.test_guards.Guards.test_age) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.111s
+
+OK
+ exit= 0
+age PASS -> FAIL -> PASS
+2027-01-01T16:09:49.801947+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_pending
+{"time": "2027-01-01T16:09:50.422025+00:00", "request_id": "9e4a9057-5238-476c-8d06-87ca4a59650c", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 18.18}
+{"time": "2027-01-01T16:09:50.427102+00:00", "request_id": "515fb569-5ce6-4328-99c1-774f525897dc", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 4.49}
+ test_pending (tests.test_guards.Guards.test_pending) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.144s
+
+OK
+ exit= 0
+2027-01-01T16:09:50.486495+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_pending
+{"time": "2027-01-01T16:09:51.064104+00:00", "request_id": "eac512b4-bf7a-46c5-b420-780d35ec269b", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 14.22}
+{"time": "2027-01-01T16:09:51.071425+00:00", "request_id": "5e70c19f-7709-45ff-adfa-6d699b154c3c", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 6.81}
+ test_pending (tests.test_guards.Guards.test_pending) ... FAIL
+
+======================================================================
+FAIL: test_pending (tests.test_guards.Guards.test_pending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpfc2tvjiz/tests/test_guards.py", line 171, in test_pending
+    self.assertEqual(journal["pending"], 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.124s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:51.127562+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_pending
+{"time": "2027-01-01T16:09:51.695688+00:00", "request_id": "13f7d6f6-c152-4ad9-8148-4949f604cb07", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 12.46}
+{"time": "2027-01-01T16:09:51.700645+00:00", "request_id": "8d4de1df-d8ae-4706-a864-f93b0dae5574", "route": "/api/tasks/<uuid:task_id>/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 4.45}
+ test_pending (tests.test_guards.Guards.test_pending) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.119s
+
+OK
+ exit= 0
+pending PASS -> FAIL -> PASS
+2027-01-01T16:09:51.766309+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_retry
+{"time": "2027-01-01T16:09:52.358071+00:00", "request_id": "cd1ac749-ea9e-4a15-bae1-8a1bf1c25e50", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 15.74}
+{"time": "2027-01-01T16:09:52.377545+00:00", "request_id": "8b46ba7f-4398-4bb2-8c6f-f12929f8c4a0", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.86}
+ test_retry (tests.test_guards.Guards.test_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.136s
+
+OK
+ exit= 0
+2027-01-01T16:09:52.435111+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_retry
+{"time": "2027-01-01T16:09:53.040510+00:00", "request_id": "91845a4b-6d25-4ec4-8911-753c97cc8ce6", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 14.21}
+ test_retry (tests.test_guards.Guards.test_retry) ... FAIL
+
+======================================================================
+FAIL: test_retry (tests.test_guards.Guards.test_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp4xtj2hj3/tests/test_guards.py", line 182, in test_retry
+    self.assertEqual(c.scalar(text("SELECT count(*) FROM outbox_events WHERE sent_at IS NULL")), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.127s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:53.107900+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_retry
+{"time": "2027-01-01T16:09:53.759407+00:00", "request_id": "00d3100e-859b-4468-8cd2-f170ed391ce3", "route": "/api/tasks", "method": "POST", "status": 201, "instance": "ff1b780ff233", "ms": 10.42}
+{"time": "2027-01-01T16:09:53.772094+00:00", "request_id": "fe6aced3-dcd4-4497-8933-3fb7ff5c990e", "route": "/api/history", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 3.25}
+ test_retry (tests.test_guards.Guards.test_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.123s
+
+OK
+ exit= 0
+retry PASS -> FAIL -> PASS
+2027-01-01T16:09:53.829010+00:00 before /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_alarm
+{"time": "2027-01-01T16:09:54.406731+00:00", "request_id": "d91ceb5c-40a0-4315-9d33-6e8b004f3df0", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 7.28}
+{"time": "2027-01-01T16:09:54.408904+00:00", "request_id": "36c02c8e-284b-4e87-ac62-8e80cb29245f", "route": "/api/worker", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 0.75}
+ test_alarm (tests.test_guards.Guards.test_alarm) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.120s
+
+OK
+ exit= 0
+2027-01-01T16:09:54.466728+00:00 removed /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_alarm
+{"time": "2027-01-01T16:09:55.036561+00:00", "request_id": "35c90dc6-6f52-40c2-a2c4-dca2861e69c8", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 9.9}
+{"time": "2027-01-01T16:09:55.038877+00:00", "request_id": "537ed58a-13d1-49bb-b6cd-b1ee620df5fe", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 0.65}
+ test_alarm (tests.test_guards.Guards.test_alarm) ... FAIL
+
+======================================================================
+FAIL: test_alarm (tests.test_guards.Guards.test_alarm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp1qxd9bkn/tests/test_guards.py", line 154, in test_alarm
+    self.call("worker", 503)
+  File "/tmp/tmp1qxd9bkn/tests/test_guards.py", line 47, in call
+    self.assertEqual(res.status_code, status, path)
+AssertionError: 200 != 503 : worker
+
+----------------------------------------------------------------------
+Ran 1 test in 0.109s
+
+FAILED (failures=1)
+ exit= 1
+2027-01-01T16:09:55.105654+00:00 restored /usr/local/bin/python -B -m unittest -v tests.test_guards.Guards.test_alarm
+{"time": "2027-01-01T16:09:55.745054+00:00", "request_id": "767a9ea5-ff2b-4ab4-a976-9d9fb3cab42a", "route": "/api/worker", "method": "GET", "status": 200, "instance": "ff1b780ff233", "ms": 9.18}
+{"time": "2027-01-01T16:09:55.747409+00:00", "request_id": "1c420ce3-79f2-47af-817b-a8eb6e73d085", "route": "/api/worker", "method": "GET", "status": 503, "instance": "ff1b780ff233", "ms": 0.79}
+ test_alarm (tests.test_guards.Guards.test_alarm) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.166s
+
+OK
+ exit= 0
+alarm PASS -> FAIL -> PASS
