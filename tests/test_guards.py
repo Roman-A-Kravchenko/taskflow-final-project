@@ -152,3 +152,34 @@ class Guards(unittest.TestCase):
         with self.private.begin() as c:
             c.execute(text("UPDATE heartbeat SET seen=now()-interval '10 seconds'"))
         self.call("worker", 503)
+
+    def test_age(self):
+        self.create()
+        with self.private.begin() as c:
+            c.execute(text("INSERT INTO heartbeat VALUES(1, now())"))
+            c.execute(text("UPDATE outbox_events SET created_at=now()-interval '31 seconds'"))
+        self.assertEqual(self.call("worker", 503)["pending"], 1)
+
+    def test_ready(self):
+        with self.private.begin() as c:
+            c.execute(text("DROP TABLE outbox_events"))
+        self.assertEqual(self.app.test_client().get("/health").status_code, 503)
+
+    def test_pending(self):
+        path = self.create()
+        journal = self.call(path + "/history", 200)
+        self.assertEqual(journal["pending"], 1)
+        self.assertEqual(journal["items"], [])
+
+    def test_retry(self):
+        from sqlalchemy.exc import IntegrityError
+        self.create()
+        with self.private.begin() as c:
+            c.execute(text("ALTER TABLE history ADD CONSTRAINT forced CHECK (false)"))
+        with self.assertRaises(IntegrityError):
+            deliver(self.sessions)
+        with self.private.begin() as c:
+            self.assertEqual(c.scalar(text("SELECT count(*) FROM outbox_events WHERE sent_at IS NULL")), 1)
+            c.execute(text("ALTER TABLE history DROP CONSTRAINT forced"))
+        self.assertEqual(deliver(self.sessions), 1)
+        self.assertEqual(len(self.call("history", 200)["items"]), 1)

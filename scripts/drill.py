@@ -115,16 +115,22 @@ def restore():
         target = "recovery_lab"
         sp.run(["bash", "scripts/restore.sh", dump, target], check=True)
         assert old == fingerprint(target)
-        # Separate Flask process bound to the recovered DB, via WSGI test client.
+        # Separate Flask process bound to the recovered DB, with a loopback HTTP listener.
         program = """
-import os, json
+import os, json, base64, threading, urllib.request
+from wsgiref.simple_server import make_server
 from app.api import create_app
 os.environ['DATABASE_URL'] = os.environ['DATABASE_URL'].rsplit('/',1)[0] + '/recovery_lab'
-c = create_app().test_client()
-for path in %r:
-    r = c.get('/api/'+path, auth=('alice', os.environ['ALICE_PASSWORD']))
-    assert r.status_code == 200
-    print('response',json.dumps(r.json))
+auth = base64.b64encode(('alice:' + os.environ['ALICE_PASSWORD']).encode()).decode()
+with make_server('127.0.0.1', 0, create_app()) as server:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    for path in %r:
+        url = f'http://127.0.0.1:{server.server_port}/api/{path}'
+        req = urllib.request.Request(url, headers={'Authorization': 'Basic ' + auth})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            assert r.status == 200
+            print('response',json.dumps(json.load(r)))
+    server.shutdown()
 """ % [path, path + "/history"]
         out = sp.check_output(["docker", "compose", "exec", "-T", "api", "python", "-c", program], text=True)
         print(out)

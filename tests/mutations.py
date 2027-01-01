@@ -26,6 +26,13 @@ cases = {
     "required": ("api", 'if "If-Match" not in request.headers:', 'if "If-Match" not in request.headers and False:', "412 != 428"),
     "atomic": ("api", "result = task.json()", "result = task.json()\n            db.commit()", "1 != 0"),
     "replay": ("worker", "db.merge(History", "db.add(History", "2 != 1"),
+    "ready": ("api", "db.execute(select(Event.id).limit(1))", "pass", "200 != 503"),
+    "age": ("history", 'state["oldest_s"] <= 30', 'True', "200 != 503"),
+    "pending": ("history", 'pending=len(rows)-len(items)', 'pending=0', "0 != 1"),
+    "retry": ("worker", "        for row in rows:", """        for row in rows:
+            row.sent_at = utcnow()
+        db.commit()
+        for row in rows:""", "0 != 1"),
     "alarm": ("history", 'state["lag_s"] <= 5', 'True', "200 != 503"),
 }
 
@@ -47,6 +54,9 @@ def run(name, case):
             modified = modified.replace("with sessions.begin() as db:\n            db.add(task)",
                                         "with sessions() as db:\n            db.add(task)")
             modified = modified.replace("        return result, 201", "            db.commit()\n        return result, 201")
+        if name == "retry":
+            modified = modified.replace("with sessions.begin() as db:", "with sessions() as db:")
+            modified = modified.replace("    return len(rows)", "        db.commit()\n    return len(rows)")
         if name == "replay":
             # Remove the second line of defence only in the private schema.
             modified = modified.replace("        for row in rows:", """        db.execute(text("ALTER TABLE history DROP CONSTRAINT IF EXISTS history_pkey"))
